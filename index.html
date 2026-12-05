@@ -5,33 +5,840 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050712" />
   <title>My3D AI — Mobile-First Open-Source 3D Creation Platform</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
+  <style>
+:root {
+  --bg-main: #050712;
+  --bg-card: #0c1226;
+  --bg-elevated: #111936;
+  --border-subtle: rgba(139, 92, 246, 0.22);
+  --border-glow: rgba(56, 189, 248, 0.45);
+  --purple: #8b5cf6;
+  --blue: #38bdf8;
+  --electric: #2563eb;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --danger: #f43f5e;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --nav-bottom-h: 68px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(139, 92, 246, 0.16), transparent 38%),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.13), transparent 35%);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Desktop Sidebar */
+.sidebar {
+  display: none;
+  width: 248px;
+  flex-shrink: 0;
+  background: rgba(10, 15, 32, 0.92);
+  border-right: 1px solid var(--border-subtle);
+  padding: 20px 14px;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 8px 18px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-title span {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.nav-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.18));
+  border-color: var(--border-glow);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+}
+
+/* Main Content */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--nav-bottom-h) + 18px);
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(5, 7, 18, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+  cursor: pointer;
+}
+
+.status-pill.online {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Page Views */
+.view-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+
+.view {
+  display: none;
+  animation: fadeSlide 0.22s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards & Grids */
+.card {
+  background: rgba(12, 18, 38, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hero-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(37, 99, 235, 0.14), rgba(12, 18, 38, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 22px;
+  padding: 24px 20px;
+  margin-bottom: 18px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero-card h1 {
+  font-size: 1.65rem;
+  line-height: 1.22;
+  margin-bottom: 10px;
+}
+
+.hero-card p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 640px;
+  margin-bottom: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.feature-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.feature-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.15);
+}
+
+.tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.2));
+  color: var(--blue);
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.feature-tile h3 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.feature-tile p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Forms & Controls */
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+
+.section-header p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+
+.input, .textarea, .select {
+  width: 100%;
+  background: #070b18;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--blue);
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--electric), var(--blue));
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--blue);
+}
+
+.btn-danger {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.chip {
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #ddd6fe;
+  font-size: 0.76rem;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+/* Upload Dropzone */
+.dropzone {
+  border: 2px dashed rgba(139, 92, 246, 0.4);
+  border-radius: var(--radius-lg);
+  background: rgba(7, 11, 24, 0.75);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--blue);
+}
+
+.preview-img {
+  max-height: 210px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  margin: 0 auto 10px;
+  display: block;
+}
+
+/* Alerts & Progress */
+.alert {
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.alert-warn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+
+.alert-info {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+.alert-error {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fecdd3;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 3D Viewer Stage */
+.viewer-stage {
+  position: relative;
+  height: 380px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-glow);
+  background: #060a16;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Mobile Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-bottom-h);
+  background: rgba(8, 12, 26, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 30;
+}
+
+.bottom-nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bottom-nav-btn.active {
+  color: var(--blue);
+}
+
+/* Library Cards */
+.library-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.library-card {
+  background: #080d1d;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .library-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .viewer-stage {
+    height: 460px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    display: flex;
+  }
+  .mobile-brand, .bottom-nav {
+    display: none;
+  }
+  .main-area {
+    padding-bottom: 24px;
+  }
+  .library-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* =========================================================
+   PHASE 2: PROFESSIONAL THREE.JS 3D EDITOR STYLES
+   Colors: #10121c (bg), #1b1e2d (panels), #7568ff (accent)
+   ========================================================= */
+.editor-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.editor-viewport-card {
+  background: #10121c;
+  border: 1px solid rgba(117, 104, 255, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1b1e2d;
+  border-bottom: 1px solid rgba(117, 104, 255, 0.22);
+}
+
+.editor-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-btn {
+  background: #10121c;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tool-btn:hover {
+  border-color: #7568ff;
+  color: #ffffff;
+}
+
+.tool-btn.active {
+  background: rgba(117, 104, 255, 0.22);
+  border-color: #7568ff;
+  color: #ffffff;
+}
+
+.editor-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: #10121c;
+}
+
+.editor-canvas-host {
+  width: 100%;
+  height: 100%;
+}
+
+.editor-overlay-empty,
+.editor-overlay-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.editor-overlay-loading {
+  background: rgba(16, 18, 28, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.editor-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(117, 104, 255, 0.25);
+  border-top-color: #7568ff;
+  animation: spin3d 0.8s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin3d {
+  to { transform: rotate(360deg); }
+}
+
+.editor-bottombar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1b1e2d;
+  border-top: 1px solid rgba(117, 104, 255, 0.22);
+}
+
+.editor-side-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.editor-panel {
+  background: #1b1e2d;
+  border: 1px solid rgba(117, 104, 255, 0.24);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.editor-panel h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.info-item {
+  background: #10121c;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.info-item span {
+  display: block;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.info-item strong {
+  font-size: 0.82rem;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.axis-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 64px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.axis-row label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #a5b4fc;
+}
+
+.axis-row input[type="range"] {
+  width: 100%;
+  accent-color: #7568ff;
+}
+
+.axis-row input[type="number"] {
+  width: 100%;
+  background: #10121c;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 4px 6px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.control-row input[type="range"] {
+  width: 130px;
+  accent-color: #7568ff;
+}
+
+.control-row input[type="color"] {
+  width: 38px;
+  height: 28px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .editor-shell {
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    align-items: start;
+  }
+  .editor-canvas-wrap {
+    height: 540px;
+  }
+}
+
+</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <!-- Desktop Sidebar Navigation -->
     <aside class="sidebar" aria-label="Primary Navigation">
       <div class="brand">
-        <img src="assets/icons/logo.svg" alt="My3D AI Logo" class="brand-logo" />
+        <span class="brand-logo" style="display:inline-flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="my3dGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#my3dGrad)"/>
+  <path d="M32 14L48 23V41L32 50L16 41V23L32 14Z" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 14V32M32 32L48 23M32 32L16 23M32 32V50" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+</svg></span>
         <div>
           <div class="brand-title">My3D <span>AI</span></div>
           <div class="brand-sub">Open-Source 3D Studio</div>
         </div>
       </div>
 
-      <button class="nav-btn active" data-view="home">🏠 Home</button>
+      <button class="nav-btn" data-view="home">🏠 Home</button>
       <button class="nav-btn" data-view="text-to-3d">✨ Text to 3D</button>
       <button class="nav-btn" data-view="image-to-3d">📷 Image to 3D</button>
       <button class="nav-btn" data-view="ai-texture">🎨 AI Texture</button>
-      <button class="nav-btn" data-view="viewer">🧊 3D Viewer</button>
+      <button class="nav-btn active" data-view="viewer">🧊 3D Viewer</button>
       <button class="nav-btn" data-view="library">📚 My Library</button>
       <button class="nav-btn" data-view="settings">⚙️ Settings</button>
     </aside>
@@ -41,7 +848,17 @@
       <!-- Top Header -->
       <header class="topbar">
         <div class="mobile-brand">
-          <img src="assets/icons/logo.svg" alt="My3D AI Logo" class="brand-logo" />
+          <span class="brand-logo" style="display:inline-flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="my3dGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#my3dGrad)"/>
+  <path d="M32 14L48 23V41L32 50L16 41V23L32 14Z" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 14V32M32 32L48 23M32 32L16 23M32 32V50" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+</svg></span>
           <div class="brand-title">My3D <span>AI</span></div>
         </div>
 
@@ -54,7 +871,7 @@
       <!-- Workspace Views -->
       <main class="view-container">
         <!-- 1. HOME DASHBOARD -->
-        <section id="view-home" class="view active">
+        <section id="view-home" class="view">
           <div class="hero-card">
             <div class="hero-badge">Free &amp; Open-Source • Phase 2 Three.js Engine Active</div>
             <h1>Create, Inspect &amp; Export 3D Game Assets on Any Device</h1>
@@ -203,7 +1020,7 @@
         </section>
 
         <!-- 5. ADVANCED THREE.JS 3D MODEL VIEWER (PHASE 2) -->
-        <section id="view-viewer" class="view">
+        <section id="view-viewer" class="view active">
           <div class="section-header">
             <h2>🧊 Advanced Three.js 3D Model Viewer</h2>
             <p>Drag &amp; drop or import GLB, GLTF, OBJ, and STL files. Touch: 1-finger rotate, 2-finger pinch zoom &amp; pan.</p>
@@ -379,13 +1196,515 @@
 
     <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button class="bottom-nav-btn active" data-view="home"><span>🏠</span><span>Home</span></button>
-      <button class="bottom-nav-btn" data-view="viewer"><span>🧊</span><span>Viewer</span></button>
+      <button class="bottom-nav-btn" data-view="home"><span>🏠</span><span>Home</span></button>
+      <button class="bottom-nav-btn active" data-view="viewer"><span>🧊</span><span>Viewer</span></button>
       <button class="bottom-nav-btn" data-view="library"><span>📚</span><span>Library</span></button>
       <button class="bottom-nav-btn" data-view="settings"><span>👤</span><span>Profile</span></button>
     </nav>
   </div>
 
-  <script type="module" src="js/app.js"></script>
+  
+  <div id="renameModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:16px;">
+    <div class="card" style="max-width:400px; width:100%; display:flex; flex-direction:column; gap:12px;">
+      <h3 style="font-size:1rem;">Rename 3D Project</h3>
+      <input id="renameInput" type="text" class="input" placeholder="Enter new project name" />
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="btnCancelRename" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="btnConfirmRename" type="button" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const SUPPORTED_3D_EXTS = new Set(['glb', 'gltf', 'obj', 'stl']);
+  const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+  const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+  const BG_PRESETS = [
+    { label: 'Editor Dark', color: '#10121c' },
+    { label: 'Deep Space', color: '#060a16' },
+    { label: 'Slate Studio', color: '#1e293b' },
+    { label: 'Light Neutral', color: '#cbd5e1' },
+  ];
+
+  let selectedImageFile = null;
+  let renameTargetId = null;
+  let memoryLibrary = [];
+
+  // IndexedDB helpers
+  const DB_NAME = 'My3D_AI_Phase2_Lib';
+  const STORE = 'models';
+  function openDB() {
+    return new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open(DB_NAME, 1);
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE, { keyPath: 'id' }); };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    });
+  }
+  async function saveModel(file) {
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const rec = { id: 'm3d_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: file.name.replace(/\.[^.]+$/, ''), filename: file.name, format: ext, size: file.size, blob: file, createdAt: Date.now() };
+    try {
+      const db = await openDB();
+      await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(rec); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+    } catch { memoryLibrary.unshift(rec); }
+    return rec;
+  }
+  async function listModels() {
+    try {
+      const db = await openDB();
+      return await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readonly'); const rq = tx.objectStore(STORE).getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); });
+    } catch { return memoryLibrary; }
+  }
+  async function renameModel(id, next) {
+    try {
+      const db = await openDB();
+      await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); const st = tx.objectStore(STORE); const g = st.get(id); g.onsuccess = () => { if (g.result) { g.result.name = next.trim() || g.result.name; st.put(g.result); } tx.oncomplete = () => res(); }; g.onerror = () => rej(g.error); });
+    } catch { const f = memoryLibrary.find((m) => m.id === id); if (f) f.name = next.trim() || f.name; }
+  }
+  async function deleteModel(id) {
+    try {
+      const db = await openDB();
+      await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+    } catch { memoryLibrary = memoryLibrary.filter((m) => m.id !== id); }
+  }
+
+  function formatBytes(b) {
+    if (!b) return '0 B';
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+  function setFeedback(el, msg, type) {
+    el.textContent = msg;
+    el.className = 'alert alert-' + (type || 'warn');
+    el.classList.remove('hidden');
+  }
+
+  // Three.js Viewer
+  let scene, camera, renderer, controls, ambientLight, dirLight, gridHelper, modelPivot, currentRoot = null, currentMeta = null;
+  let wireframe = false, meshVisible = true, showGrid = true, autoRotate = false, bgIndex = 0;
+
+  function initViewer() {
+    const host = document.getElementById('viewerCanvasHost');
+    if (!host || typeof THREE === 'undefined') return;
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color('#10121c');
+    const w = Math.max(host.clientWidth, 320), h = Math.max(host.clientHeight, 360);
+    camera = new THREE.PerspectiveCamera(45, w / h, 0.05, 500);
+    camera.position.set(3.2, 2.2, 3.6);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.touchAction = 'none';
+    host.innerHTML = '';
+    host.appendChild(renderer.domElement);
+
+    if (typeof THREE.OrbitControls === 'function') {
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.enablePan = true;
+      controls.autoRotate = autoRotate;
+      controls.autoRotateSpeed = 1.6;
+    } else {
+      const target = new THREE.Vector3(0, 0.8, 0);
+      let theta = 0.72, phi = 1.12, radius = 5.2, drag = false, pan = false, lx = 0, ly = 0;
+      const dom = renderer.domElement;
+      dom.addEventListener('contextmenu', (e) => e.preventDefault());
+      dom.addEventListener('mousedown', (e) => { if (e.button === 2) pan = true; else drag = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('mouseup', () => { drag = false; pan = false; });
+      window.addEventListener('mousemove', (e) => {
+        const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+        if (drag) { theta -= dx * 0.008; phi = Math.max(0.15, Math.min(Math.PI - 0.15, phi - dy * 0.008)); }
+        else if (pan) { target.x -= dx * 0.005; target.y += dy * 0.005; }
+      });
+      dom.addEventListener('wheel', (e) => { e.preventDefault(); radius = Math.max(1.0, Math.min(25, radius + e.deltaY * 0.004)); }, { passive: false });
+      controls = {
+        target, autoRotate: false,
+        update() {
+          if (this.autoRotate && !drag && !pan) theta += 0.008;
+          camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.cos(theta));
+          camera.lookAt(target);
+        },
+        setDist(d) { radius = Math.max(1.0, Math.min(25, d)); },
+        getDist() { return radius; },
+        resetView() { target.set(0, 0.8, 0); theta = 0.72; phi = 1.12; radius = 5.2; }
+      };
+    }
+
+    ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
+    scene.add(ambientLight);
+    dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    dirLight.position.set(5, 8, 6);
+    scene.add(dirLight);
+    const rim = new THREE.DirectionalLight(0x7568ff, 0.9);
+    rim.position.set(-6, 4, -5);
+    scene.add(rim);
+
+    gridHelper = new THREE.GridHelper(12, 24, 0x7568ff, 0x262b40);
+    scene.add(gridHelper);
+    modelPivot = new THREE.Group();
+    scene.add(modelPivot);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    const ro = new ResizeObserver(() => resizeViewer());
+    ro.observe(host);
+  }
+
+  function resizeViewer() {
+    const host = document.getElementById('viewerCanvasHost');
+    if (!host || !renderer || !camera) return;
+    const w = host.clientWidth, h = host.clientHeight;
+    if (w < 10 || h < 10) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+
+  function disposeCurrent() {
+    if (!currentRoot) return;
+    currentRoot.traverse((o) => {
+      if (o.isMesh) {
+        if (o.geometry) o.geometry.dispose();
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        ms.forEach((m) => { if (m && m.dispose) m.dispose(); });
+      }
+    });
+    modelPivot.remove(currentRoot);
+    currentRoot = null;
+    currentMeta = null;
+  }
+
+  function computeAndShowStats(name, fmt, bytes) {
+    let meshes = 0, verts = 0, tris = 0;
+    const mats = new Set();
+    if (currentRoot) {
+      currentRoot.traverse((o) => {
+        if (o.isMesh && o.geometry) {
+          meshes++;
+          const pos = o.geometry.attributes && o.geometry.attributes.position;
+          if (pos) verts += pos.count;
+          if (o.geometry.index) tris += Math.floor(o.geometry.index.count / 3);
+          else if (pos) tris += Math.floor(pos.count / 3);
+          const ms = Array.isArray(o.material) ? o.material : [o.material];
+          ms.forEach((m) => { if (m) mats.add(m.uuid); });
+        }
+      });
+    }
+    const box = new THREE.Box3().setFromObject(modelPivot);
+    const sz = box.getSize(new THREE.Vector3());
+    currentMeta = { name, fmt, bytes };
+    document.getElementById('infoName').textContent = name;
+    document.getElementById('infoFormat').textContent = fmt;
+    document.getElementById('infoSize').textContent = formatBytes(bytes);
+    document.getElementById('infoMeshes').textContent = meshes.toLocaleString();
+    document.getElementById('infoVertices').textContent = verts.toLocaleString();
+    document.getElementById('infoTriangles').textContent = tris.toLocaleString();
+    document.getElementById('infoMaterials').textContent = mats.size.toLocaleString();
+    document.getElementById('infoBounds').textContent = `${sz.x.toFixed(2)} × ${sz.y.toFixed(2)} × ${sz.z.toFixed(2)}`;
+    document.getElementById('btnViewerExportGlb').disabled = false;
+    document.getElementById('viewerEmptyOverlay').classList.add('hidden');
+  }
+
+  function resetTransformInputs() {
+    ['posX','posY','posZ','rotX','rotY','rotZ'].forEach((k) => { document.getElementById(k+'Range').value = 0; document.getElementById(k+'Num').value = 0; });
+    ['sclX','sclY','sclZ'].forEach((k) => { document.getElementById(k+'Range').value = 1; document.getElementById(k+'Num').value = 1; });
+  }
+
+  function resetTransforms() {
+    if (!modelPivot) return;
+    modelPivot.position.set(0, 0, 0);
+    modelPivot.rotation.set(0, 0, 0);
+    modelPivot.scale.set(1, 1, 1);
+    resetTransformInputs();
+  }
+
+  function fitCamera() {
+    if (!camera || !controls) return;
+    if (!currentRoot) { resetCamera(); return; }
+    const box = new THREE.Box3().setFromObject(modelPivot);
+    const sz = box.getSize(new THREE.Vector3());
+    const ct = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(sz.x, sz.y, sz.z, 1);
+    const dist = (maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.65;
+    if (typeof controls.setDist === 'function') { controls.target.copy(ct); controls.setDist(dist); }
+    else { camera.position.set(ct.x + dist * 0.65, ct.y + dist * 0.45, ct.z + dist * 0.85); controls.target.copy(ct); }
+    controls.update();
+  }
+
+  function resetCamera() {
+    if (!camera || !controls) return;
+    if (typeof controls.resetView === 'function') controls.resetView();
+    else { camera.position.set(3.2, 2.2, 3.6); controls.target.set(0, 1.0, 0); }
+    controls.update();
+  }
+
+  function loadFileIntoViewer(file, displayName) {
+    const fb = document.getElementById('viewerFeedback');
+    const loaderOv = document.getElementById('viewerLoadingOverlay');
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!SUPPORTED_3D_EXTS.has(ext)) {
+      setFeedback(fb, 'Unsupported 3D format .' + ext + '. Use GLB, GLTF, OBJ, or STL.', 'error');
+      return;
+    }
+    loaderOv.classList.remove('hidden');
+    document.getElementById('viewerLoadingText').textContent = 'Loading ' + file.name + '...';
+    const url = URL.createObjectURL(file);
+
+    const finalize = (obj) => {
+      disposeCurrent();
+      resetTransforms();
+      obj.traverse((c) => {
+        if (c.isMesh) {
+          if (!c.material) c.material = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.48, metalness: 0.2 });
+          const ms = Array.isArray(c.material) ? c.material : [c.material];
+          ms.forEach((m) => { if (c.geometry && c.geometry.attributes && c.geometry.attributes.color) m.vertexColors = true; m.wireframe = wireframe; });
+          c.visible = meshVisible;
+        }
+      });
+      const b = new THREE.Box3().setFromObject(obj);
+      const sz = b.getSize(new THREE.Vector3());
+      const ct = b.getCenter(new THREE.Vector3());
+      const s = 2.4 / Math.max(sz.x, sz.y, sz.z, 0.0001);
+      obj.scale.setScalar(s);
+      obj.position.set(-ct.x * s, -b.min.y * s, -ct.z * s);
+      modelPivot.add(obj);
+      currentRoot = obj;
+      fitCamera();
+      computeAndShowStats(displayName || file.name.replace(/\.[^.]+$/, ''), ext.toUpperCase(), file.size);
+      fb.classList.add('hidden');
+      loaderOv.classList.add('hidden');
+      URL.revokeObjectURL(url);
+    };
+
+    const fail = (err) => {
+      loaderOv.classList.add('hidden');
+      URL.revokeObjectURL(url);
+      setFeedback(fb, 'Failed to load ' + file.name + '. (' + (err && err.message ? err.message : 'Loader error') + ')', 'error');
+    };
+
+    if ((ext === 'glb' || ext === 'gltf') && typeof THREE.GLTFLoader === 'function') {
+      new THREE.GLTFLoader().load(url, (g) => finalize(g.scene), undefined, fail);
+    } else if (ext === 'obj' && typeof THREE.OBJLoader === 'function') {
+      new THREE.OBJLoader().load(url, finalize, undefined, fail);
+    } else if (ext === 'stl' && typeof THREE.STLLoader === 'function') {
+      new THREE.STLLoader().load(url, (geo) => { geo.computeVertexNormals(); finalize(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xb8c1ec, roughness: 0.45, metalness: 0.25 }))); }, undefined, fail);
+    } else {
+      fail({ message: '3D loader module unavailable in offline mode; run My3D_AI_Phase2.zip locally.' });
+    }
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + viewId));
+    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === viewId));
+    document.querySelectorAll('.bottom-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === viewId));
+    if (viewId === 'viewer') requestAnimationFrame(resizeViewer);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function renderLibrary() {
+    const grid = document.getElementById('libraryGrid');
+    const empty = document.getElementById('libraryEmpty');
+    const all = await listModels();
+    document.getElementById('homeLibraryCount').textContent = String(all.length);
+    const q = (document.getElementById('librarySearch').value || '').trim().toLowerCase();
+    const sort = document.getElementById('librarySort').value;
+    const items = all.filter((m) => m.name.toLowerCase().includes(q) || m.format.includes(q));
+    items.sort((a, b) => (sort === 'oldest' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt));
+    grid.innerHTML = '';
+    empty.classList.toggle('hidden', items.length > 0);
+    items.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'library-card';
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.name}</strong>
+          <span class="chip" style="margin:0;">.${item.format.toUpperCase()}</span>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-secondary);">${formatBytes(item.size)} • ${new Date(item.createdAt).toLocaleDateString()}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn btn-secondary" data-act="view" style="padding:7px 10px; font-size:0.78rem;">Open in 3D</button>
+          <button type="button" class="btn btn-secondary" data-act="rename" style="padding:7px 10px; font-size:0.78rem;">Rename</button>
+          <button type="button" class="btn btn-secondary" data-act="download" style="padding:7px 10px; font-size:0.78rem;">Download</button>
+          <button type="button" class="btn btn-danger" data-act="delete" style="padding:7px 10px; font-size:0.78rem;">Delete</button>
+        </div>
+      `;
+      card.querySelector('[data-act="view"]').addEventListener('click', () => {
+        switchView('viewer');
+        loadFileIntoViewer(new File([item.blob], item.filename || item.name + '.' + item.format), item.name);
+      });
+      card.querySelector('[data-act="rename"]').addEventListener('click', () => {
+        renameTargetId = item.id;
+        document.getElementById('renameInput').value = item.name;
+        document.getElementById('renameModal').classList.remove('hidden');
+      });
+      card.querySelector('[data-act="download"]').addEventListener('click', () => {
+        const u = URL.createObjectURL(item.blob); const a = document.createElement('a'); a.href = u; a.download = item.name + '.' + item.format; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+      });
+      card.querySelector('[data-act="delete"]').addEventListener('click', async () => { await deleteModel(item.id); renderLibrary(); });
+      grid.appendChild(card);
+    });
+  }
+
+  window.addEventListener('load', () => {
+    initViewer();
+    document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+
+    const vInput = document.getElementById('viewerFileInput');
+    document.getElementById('btnViewerImport').addEventListener('click', () => vInput.click());
+    vInput.addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      loadFileIntoViewer(f);
+      await saveModel(f);
+      renderLibrary();
+      vInput.value = '';
+    });
+
+    const stage = document.getElementById('viewerStage');
+    stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.style.outline = '2px dashed #7568ff'; });
+    stage.addEventListener('dragleave', () => { stage.style.outline = 'none'; });
+    stage.addEventListener('drop', async (e) => {
+      e.preventDefault(); stage.style.outline = 'none';
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f) return;
+      loadFileIntoViewer(f);
+      await saveModel(f);
+      renderLibrary();
+    });
+
+    document.getElementById('btnViewerRotateStep').addEventListener('click', () => { if (modelPivot) modelPivot.rotation.y += Math.PI / 4; });
+    document.getElementById('btnViewerZoomIn').addEventListener('click', () => {
+      if (typeof controls.getDist === 'function') controls.setDist(controls.getDist() * 0.8);
+      else { const d = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(0.8); camera.position.copy(controls.target).add(d); }
+      controls.update();
+    });
+    document.getElementById('btnViewerZoomOut').addEventListener('click', () => {
+      if (typeof controls.getDist === 'function') controls.setDist(controls.getDist() * 1.25);
+      else { const d = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(1.25); camera.position.copy(controls.target).add(d); }
+      controls.update();
+    });
+    document.getElementById('btnViewerFit').addEventListener('click', fitCamera);
+    document.getElementById('btnViewerResetCam').addEventListener('click', resetCamera);
+    document.getElementById('btnViewerGrid').addEventListener('click', (e) => { showGrid = !showGrid; if (gridHelper) gridHelper.visible = showGrid; e.currentTarget.classList.toggle('active', showGrid); });
+    document.getElementById('btnViewerWireframe').addEventListener('click', (e) => {
+      wireframe = !wireframe;
+      if (currentRoot) currentRoot.traverse((c) => { if (c.isMesh && c.material) { (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { m.wireframe = wireframe; }); } });
+      e.currentTarget.classList.toggle('active', wireframe);
+    });
+    document.getElementById('btnViewerAutoRotate').addEventListener('click', (e) => { autoRotate = !autoRotate; if (controls) controls.autoRotate = autoRotate; e.currentTarget.classList.toggle('active', autoRotate); });
+    document.getElementById('btnViewerBg').addEventListener('click', (e) => {
+      bgIndex = (bgIndex + 1) % BG_PRESETS.length;
+      const p = BG_PRESETS[bgIndex];
+      if (scene) scene.background = new THREE.Color(p.color);
+      document.getElementById('bgColorPicker').value = p.color;
+      e.currentTarget.textContent = 'BG: ' + p.label;
+    });
+    document.getElementById('btnViewerFullscreen').addEventListener('click', () => {
+      const card = document.getElementById('editorViewportCard');
+      if (!document.fullscreenElement) card.requestFullscreen && card.requestFullscreen().catch(() => {});
+      else document.exitFullscreen && document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById('btnViewerExportGlb').addEventListener('click', () => {
+      const fb = document.getElementById('viewerFeedback');
+      if (!currentRoot) { setFeedback(fb, 'No 3D model loaded to export.', 'error'); return; }
+      if (typeof THREE.GLTFExporter !== 'function') { setFeedback(fb, 'GLTFExporter requires network CDN or running My3D_AI_Phase2.zip locally.', 'warn'); return; }
+      new THREE.GLTFExporter().parse(modelPivot, (res) => {
+        const blob = new Blob([res], { type: 'model/gltf-binary' });
+        const fname = (currentMeta ? currentMeta.name : 'my3d_model').replace(/[^a-zA-Z0-9_-]/g, '_') + '.glb';
+        const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = fname; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1200);
+        setFeedback(fb, 'Exported ' + fname + ' (' + formatBytes(blob.size) + ') successfully!', 'info');
+      }, { binary: true });
+    });
+
+    document.getElementById('matColorPicker').addEventListener('input', (e) => {
+      if (!currentRoot) return;
+      const col = new THREE.Color(e.target.value);
+      currentRoot.traverse((c) => { if (c.isMesh && c.material) { (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { if (m.color) m.color.copy(col); }); } });
+    });
+    document.getElementById('bgColorPicker').addEventListener('input', (e) => { if (scene) scene.background = new THREE.Color(e.target.value); });
+    document.getElementById('chkMeshVisible').addEventListener('change', (e) => { meshVisible = e.target.checked; if (currentRoot) currentRoot.traverse((c) => { if (c.isMesh) c.visible = meshVisible; }); });
+    document.getElementById('ambientSlider').addEventListener('input', (e) => { if (ambientLight) ambientLight.intensity = Number(e.target.value); });
+    document.getElementById('dirSlider').addEventListener('input', (e) => { if (dirLight) dirLight.intensity = Number(e.target.value); });
+
+    function bindTriple(prefix, fn) {
+      const apply = () => fn(Number(document.getElementById(prefix+'XNum').value), Number(document.getElementById(prefix+'YNum').value), Number(document.getElementById(prefix+'ZNum').value));
+      ['X','Y','Z'].forEach((a) => {
+        const r = document.getElementById(prefix+a+'Range'), n = document.getElementById(prefix+a+'Num');
+        r.addEventListener('input', () => { n.value = r.value; apply(); });
+        n.addEventListener('input', () => { r.value = n.value; apply(); });
+      });
+    }
+    bindTriple('pos', (x, y, z) => { if (modelPivot) modelPivot.position.set(x, y, z); });
+    bindTriple('rot', (x, y, z) => { if (modelPivot) modelPivot.rotation.set(THREE.MathUtils.degToRad(x), THREE.MathUtils.degToRad(y), THREE.MathUtils.degToRad(z)); });
+    bindTriple('scl', (x, y, z) => { if (modelPivot) modelPivot.scale.set(Math.max(0.05, x), Math.max(0.05, y), Math.max(0.05, z)); });
+    document.getElementById('btnCenterModel').addEventListener('click', () => { if (modelPivot) modelPivot.position.set(0, 0, 0); ['X','Y','Z'].forEach((a) => { document.getElementById('pos'+a+'Range').value = 0; document.getElementById('pos'+a+'Num').value = 0; }); fitCamera(); });
+    document.getElementById('btnResetTransforms').addEventListener('click', resetTransforms);
+
+    // Phase 1 views preserved
+    const textInput = document.getElementById('textPromptInput');
+    const textFb = document.getElementById('textTo3dFeedback');
+    document.querySelectorAll('#examplePromptChips .chip').forEach((c) => c.addEventListener('click', () => { textInput.value = c.dataset.prompt; }));
+    document.getElementById('textTo3dForm').addEventListener('submit', (e) => { e.preventDefault(); if (textInput.value.trim().length < 5) setFeedback(textFb, 'Please enter at least 5 characters.', 'error'); else setFeedback(textFb, 'Connect your FastAPI backend in Phase 4 & 5 to run real Text-to-3D generation.', 'warn'); });
+
+    const imgGallery = document.getElementById('imageGalleryInput'), imgCamera = document.getElementById('imageCameraInput'), imgFb = document.getElementById('imageTo3dFeedback');
+    function handleImg(f) {
+      if (!f) return;
+      if (!ALLOWED_IMAGE_TYPES.has(f.type)) { setFeedback(imgFb, 'Invalid format. Use JPG, PNG, or WEBP.', 'error'); return; }
+      if (f.size > MAX_IMAGE_BYTES) { setFeedback(imgFb, 'Image exceeds 15 MB.', 'error'); return; }
+      selectedImageFile = f;
+      document.getElementById('imagePreviewEl').src = URL.createObjectURL(f);
+      document.getElementById('imageMetaText').textContent = f.name + ' (' + formatBytes(f.size) + ')';
+      document.getElementById('imagePlaceholder').classList.add('hidden');
+      document.getElementById('imagePreviewBox').classList.remove('hidden');
+      imgFb.classList.add('hidden');
+    }
+    const dz = document.getElementById('imageDropzone');
+    dz.addEventListener('click', () => imgGallery.click());
+    dz.addEventListener('dragover', (e) => e.preventDefault());
+    dz.addEventListener('drop', (e) => { e.preventDefault(); handleImg(e.dataTransfer.files && e.dataTransfer.files[0]); });
+    document.getElementById('btnPickGallery').addEventListener('click', () => imgGallery.click());
+    document.getElementById('btnPickCamera').addEventListener('click', () => imgCamera.click());
+    imgGallery.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0]));
+    imgCamera.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0]));
+    document.getElementById('imageTo3dForm').addEventListener('submit', (e) => { e.preventDefault(); if (!selectedImageFile) setFeedback(imgFb, 'Select an image first.', 'error'); else setFeedback(imgFb, 'Connect your FastAPI backend in Phase 4 & 5 to run real Image-to-3D generation.', 'warn'); });
+
+    const texIn = document.getElementById('textureModelInput'), texFb = document.getElementById('textureFeedback');
+    texIn.addEventListener('change', () => { const f = texIn.files && texIn.files[0]; document.getElementById('textureModelInfo').textContent = f ? 'Selected: ' + f.name + ' (' + formatBytes(f.size) + ')' : ''; });
+    document.getElementById('textureForm').addEventListener('submit', (e) => { e.preventDefault(); if (!texIn.files || !texIn.files[0]) setFeedback(texFb, 'Upload a 3D model first.', 'error'); else setFeedback(texFb, 'Connect your FastAPI backend in Phase 4 & 6 for real AI texture generation.', 'warn'); });
+
+    const libIn = document.getElementById('libraryImportInput');
+    document.getElementById('btnLibraryImport').addEventListener('click', () => libIn.click());
+    libIn.addEventListener('change', async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; await saveModel(f); renderLibrary(); libIn.value = ''; });
+    document.getElementById('librarySearch').addEventListener('input', renderLibrary);
+    document.getElementById('librarySort').addEventListener('change', renderLibrary);
+
+    document.getElementById('btnCancelRename').addEventListener('click', () => document.getElementById('renameModal').classList.add('hidden'));
+    document.getElementById('btnConfirmRename').addEventListener('click', async () => { const v = document.getElementById('renameInput').value.trim(); if (renameTargetId && v) { await renameModel(renameTargetId, v); renderLibrary(); } document.getElementById('renameModal').classList.add('hidden'); });
+
+    const setFb = document.getElementById('settingsFeedback');
+    document.getElementById('btnSaveSettings').addEventListener('click', () => setFeedback(setFb, 'Backend URL saved for Phase 4 FastAPI integration.', 'info'));
+    document.getElementById('btnTestHealth').addEventListener('click', () => setFeedback(setFb, 'FastAPI backend will be added in Phase 4.', 'warn'));
+
+    renderLibrary();
+  });
+})();
+</script>
+
 </body>
 </html>
