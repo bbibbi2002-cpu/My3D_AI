@@ -804,6 +804,244 @@ html, body {
   }
 }
 
+
+/* My3D AI — Phase 3: Professional 3D Model Library & Storage Management Styles */
+
+.lib-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.lib-stat-pill {
+  background: #1b1e2d;
+  border: 1px solid rgba(117, 104, 255, 0.24);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lib-stat-pill span {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lib-stat-pill strong {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.lib-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.lib-filter-btn {
+  background: #10121c;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.lib-filter-btn.active {
+  background: linear-gradient(135deg, rgba(117, 104, 255, 0.3), rgba(56, 189, 248, 0.2));
+  border-color: #7568ff;
+  color: #ffffff;
+}
+
+.lib-card {
+  position: relative;
+  background: #1b1e2d;
+  border: 1px solid rgba(117, 104, 255, 0.22);
+  border-radius: 16px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.lib-card:hover {
+  border-color: #7568ff;
+}
+
+.lib-card-thumb {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: #10121c;
+  border-radius: 15px 15px 0 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lib-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-select-chk {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 18px;
+  height: 18px;
+  accent-color: #7568ff;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lib-fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(16, 18, 28, 0.8);
+  color: #94a3b8;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.lib-fav-btn.active {
+  color: #f43f5e;
+  border-color: rgba(244, 63, 94, 0.5);
+}
+
+.lib-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lib-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lib-card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-menu-wrap {
+  position: relative;
+}
+
+.lib-dots-btn {
+  background: #10121c;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.lib-dropdown {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  min-width: 165px;
+  background: #10121c;
+  border: 1px solid rgba(117, 104, 255, 0.45);
+  border-radius: 12px;
+  padding: 6px;
+  z-index: 40;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lib-dropdown button {
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lib-dropdown button:hover {
+  background: rgba(117, 104, 255, 0.2);
+}
+
+.lib-dropdown button.danger {
+  color: #fda4af;
+}
+
+.storage-meter-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #10121c;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.storage-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7568ff, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(5, 7, 18, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  .lib-stats-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lib-stats-bar {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -838,8 +1076,8 @@ html, body {
       <button class="nav-btn" data-view="text-to-3d">✨ Text to 3D</button>
       <button class="nav-btn" data-view="image-to-3d">📷 Image to 3D</button>
       <button class="nav-btn" data-view="ai-texture">🎨 AI Texture</button>
-      <button class="nav-btn active" data-view="viewer">🧊 3D Viewer</button>
-      <button class="nav-btn" data-view="library">📚 My Library</button>
+      <button class="nav-btn" data-view="viewer">🧊 3D Viewer</button>
+      <button class="nav-btn active" data-view="library">📚 My Library</button>
       <button class="nav-btn" data-view="settings">⚙️ Settings</button>
     </aside>
 
@@ -1020,7 +1258,7 @@ html, body {
         </section>
 
         <!-- 5. ADVANCED THREE.JS 3D MODEL VIEWER (PHASE 2) -->
-        <section id="view-viewer" class="view active">
+        <section id="view-viewer" class="view">
           <div class="section-header">
             <h2>🧊 Advanced Three.js 3D Model Viewer</h2>
             <p>Drag &amp; drop or import GLB, GLTF, OBJ, and STL files. Touch: 1-finger rotate, 2-finger pinch zoom &amp; pan.</p>
@@ -1149,26 +1387,86 @@ html, body {
           </div>
         </section>
 
-        <!-- 6. MY LIBRARY -->
-        <section id="view-library" class="view">
-          <div class="section-header">
-            <h2>📚 My 3D Library (IndexedDB)</h2>
-            <p>Store, search, sort, rename, open in Three.js Viewer, download, and delete 3D models locally.</p>
-          </div>
-          <div class="card">
-            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <input id="librarySearch" type="search" class="input" placeholder="Search saved 3D models..." style="flex:1; min-width:180px;" />
-              <select id="librarySort" class="select" style="width:auto; min-width:150px;">
-                <option value="newest">Sort: Newest</option>
-                <option value="oldest">Sort: Oldest</option>
-              </select>
+        <!-- 6. MY LIBRARY (PHASE 3 FULL) -->
+        <section id="view-library" class="view active">
+          <div class="section-header" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <h2>📚 My3D AI Model Library</h2>
+              <p>Persistent IndexedDB 3D storage with search, filters, favorites, duplicates, thumbnails &amp; storage tools.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
               <input id="libraryImportInput" type="file" accept=".glb,.gltf,.obj,.stl" class="hidden" />
-              <button id="btnLibraryImport" type="button" class="btn btn-primary">➕ Import Model</button>
+              <button id="btnLibraryImport" type="button" class="btn btn-primary">➕ Import 3D Model</button>
+            </div>
+          </div>
+
+          <!-- Dashboard Stats -->
+          <div class="lib-stats-bar">
+            <div class="lib-stat-pill"><span>Total Models</span><strong id="statTotal">0</strong></div>
+            <div class="lib-stat-pill"><span>Recently Added</span><strong id="statRecentAdded">0</strong></div>
+            <div class="lib-stat-pill"><span>Recently Viewed</span><strong id="statRecentViewed">0</strong></div>
+            <div class="lib-stat-pill"><span>Favorites</span><strong id="statFavorites">0</strong></div>
+            <div class="lib-stat-pill"><span>Imported</span><strong id="statImported">0</strong></div>
+            <div class="lib-stat-pill"><span>Generated</span><strong id="statGenerated">0</strong></div>
+          </div>
+
+          <!-- Import Progress & Feedback -->
+          <div id="libImportProgressWrap" class="card hidden" style="margin-bottom:14px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+              <span id="libImportStatusText">Importing 3D model...</span>
+              <strong id="libImportPct">0%</strong>
+            </div>
+            <div class="storage-meter-bar"><div id="libImportBar" class="storage-meter-fill" style="width:0%;"></div></div>
+          </div>
+          <div id="libFeedback" class="alert hidden" style="margin-bottom:14px;"></div>
+
+          <!-- Search, Sort, Filter & Bulk Actions -->
+          <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <input id="librarySearch" type="search" class="input" placeholder="Search by name, file, category, tags, or format..." style="flex:1; min-width:200px;" />
+              <select id="librarySort" class="select" style="width:auto; min-width:165px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name A–Z</option>
+                <option value="largest">Largest File</option>
+                <option value="smallest">Smallest File</option>
+              </select>
+            </div>
+
+            <div id="libFilterRow" class="lib-filter-row">
+              <button type="button" class="lib-filter-btn active" data-filter="all">All Models</button>
+              <button type="button" class="lib-filter-btn" data-filter="glb">GLB</button>
+              <button type="button" class="lib-filter-btn" data-filter="gltf">GLTF</button>
+              <button type="button" class="lib-filter-btn" data-filter="obj">OBJ</button>
+              <button type="button" class="lib-filter-btn" data-filter="stl">STL</button>
+              <button type="button" class="lib-filter-btn" data-filter="favorites">❤️ Favorites</button>
+              <button type="button" class="lib-filter-btn" data-filter="imported">Imported</button>
+              <button type="button" class="lib-filter-btn" data-filter="recent">Recently Added</button>
             </div>
 
             <div id="libraryGrid" class="library-grid"></div>
             <div id="libraryEmpty" class="alert alert-info" style="text-align:center;">
-              No 3D projects saved yet. Click <strong>Import Model</strong> to save a local GLB, GLTF, OBJ, or STL file into IndexedDB.
+              No matching 3D models found. Tap <strong>Import 3D Model</strong> to save GLB, GLTF, OBJ, or STL assets permanently into IndexedDB.
+            </div>
+          </div>
+
+          <!-- Storage Management Panel -->
+          <div class="card">
+            <h3 style="margin-bottom:8px;">💾 Storage Settings &amp; Metadata Backup</h3>
+            <div class="info-grid" style="margin-bottom:10px;">
+              <div class="info-item"><span>Saved Models</span><strong id="stSavedCount">0</strong></div>
+              <div class="info-item"><span>Stored Files Size</span><strong id="stFilesSize">0 B</strong></div>
+              <div class="info-item"><span>Browser Usage</span><strong id="stBrowserUsage">—</strong></div>
+              <div class="info-item"><span>Estimated Available</span><strong id="stBrowserAvail">—</strong></div>
+            </div>
+            <div class="storage-meter-bar"><div id="stMeterFill" class="storage-meter-fill" style="width:0%;"></div></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+              <button id="btnClearSelected" type="button" class="btn btn-danger" style="padding:9px 12px; font-size:0.8rem;" disabled>🗑️ Delete Selected (0)</button>
+              <button id="btnDeleteAllModels" type="button" class="btn btn-danger" style="padding:9px 12px; font-size:0.8rem;">⚠️ Delete All Models</button>
+              <button id="btnExportMeta" type="button" class="btn btn-secondary" style="padding:9px 12px; font-size:0.8rem;">📤 Export Metadata JSON</button>
+              <input id="importMetaInput" type="file" accept=".json,application/json" class="hidden" />
+              <button id="btnImportMeta" type="button" class="btn btn-secondary" style="padding:9px 12px; font-size:0.8rem;">📥 Import Metadata JSON</button>
             </div>
           </div>
         </section>
@@ -1197,29 +1495,51 @@ html, body {
     <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Mobile Navigation">
       <button class="bottom-nav-btn" data-view="home"><span>🏠</span><span>Home</span></button>
-      <button class="bottom-nav-btn active" data-view="viewer"><span>🧊</span><span>Viewer</span></button>
-      <button class="bottom-nav-btn" data-view="library"><span>📚</span><span>Library</span></button>
+      <button class="bottom-nav-btn" data-view="viewer"><span>🧊</span><span>Viewer</span></button>
+      <button class="bottom-nav-btn active" data-view="library"><span>📚</span><span>Library</span></button>
       <button class="bottom-nav-btn" data-view="settings"><span>👤</span><span>Profile</span></button>
     </nav>
   </div>
 
   
-  <div id="renameModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:16px;">
-    <div class="card" style="max-width:400px; width:100%; display:flex; flex-direction:column; gap:12px;">
-      <h3 style="font-size:1rem;">Rename 3D Project</h3>
-      <input id="renameInput" type="text" class="input" placeholder="Enter new project name" />
+  <div id="renameModal" class="modal-backdrop hidden">
+    <div class="card" style="max-width:420px; width:100%; display:flex; flex-direction:column; gap:12px;">
+      <h3 style="font-size:1rem;">Edit 3D Model Details</h3>
+      <div>
+        <label class="label" for="renameInput">Model Name</label>
+        <input id="renameInput" type="text" class="input" placeholder="Model name" />
+      </div>
+      <div>
+        <label class="label" for="renameCategoryInput">Category</label>
+        <input id="renameCategoryInput" type="text" class="input" placeholder="e.g., Weapons, Vehicles, Buildings" />
+      </div>
+      <div>
+        <label class="label" for="renameTagsInput">Tags (comma separated)</label>
+        <input id="renameTagsInput" type="text" class="input" placeholder="e.g., lowpoly, pbr, unity" />
+      </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button id="btnCancelRename" type="button" class="btn btn-secondary">Cancel</button>
-        <button id="btnConfirmRename" type="button" class="btn btn-primary">Save</button>
+        <button id="btnConfirmRename" type="button" class="btn btn-primary">Save Changes</button>
       </div>
     </div>
   </div>
 
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="card" style="max-width:400px; width:100%; display:flex; flex-direction:column; gap:14px;">
+      <h3 id="confirmTitle" style="font-size:1rem; color:#fda4af;">Confirm Action</h3>
+      <p id="confirmMessage" style="font-size:0.86rem; color:#cbd5e1; line-height:1.5;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="btnCancelConfirm" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="btnAcceptConfirm" type="button" class="btn btn-danger">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
 <script>
 (function () {
   const SUPPORTED_3D_EXTS = new Set(['glb', 'gltf', 'obj', 'stl']);
   const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
   const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+  const MAX_MODEL_BYTES = 100 * 1024 * 1024;
   const BG_PRESETS = [
     { label: 'Editor Dark', color: '#10121c' },
     { label: 'Deep Space', color: '#060a16' },
@@ -1229,62 +1549,125 @@ html, body {
 
   let selectedImageFile = null;
   let renameTargetId = null;
+  let pendingConfirmFn = null;
+  let activeFilter = 'all';
+  let selectedIds = new Set();
   let memoryLibrary = [];
 
-  // IndexedDB helpers
-  const DB_NAME = 'My3D_AI_Phase2_Lib';
+  // IndexedDB (14-field Phase 3 Schema)
+  const DB_NAME = 'My3D_AI_Models_DB';
+  const DB_VER = 3;
   const STORE = 'models';
-  function openDB() {
-    return new Promise((res, rej) => {
-      try {
-        const r = indexedDB.open(DB_NAME, 1);
-        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE, { keyPath: 'id' }); };
-        r.onsuccess = () => res(r.result);
-        r.onerror = () => rej(r.error);
-      } catch (e) { rej(e); }
-    });
-  }
-  async function saveModel(file) {
-    const ext = (file.name.split('.').pop() || '').toLowerCase();
-    const rec = { id: 'm3d_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: file.name.replace(/\.[^.]+$/, ''), filename: file.name, format: ext, size: file.size, blob: file, createdAt: Date.now() };
-    try {
-      const db = await openDB();
-      await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(rec); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
-    } catch { memoryLibrary.unshift(rec); }
-    return rec;
-  }
-  async function listModels() {
-    try {
-      const db = await openDB();
-      return await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readonly'); const rq = tx.objectStore(STORE).getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); });
-    } catch { return memoryLibrary; }
-  }
-  async function renameModel(id, next) {
-    try {
-      const db = await openDB();
-      await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); const st = tx.objectStore(STORE); const g = st.get(id); g.onsuccess = () => { if (g.result) { g.result.name = next.trim() || g.result.name; st.put(g.result); } tx.oncomplete = () => res(); }; g.onerror = () => rej(g.error); });
-    } catch { const f = memoryLibrary.find((m) => m.id === id); if (f) f.name = next.trim() || f.name; }
-  }
-  async function deleteModel(id) {
-    try {
-      const db = await openDB();
-      await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
-    } catch { memoryLibrary = memoryLibrary.filter((m) => m.id !== id); }
-  }
 
+  function sanitizeName(raw) {
+    return String(raw || 'Untitled_Model').replace(/[<>:"/\\|?*\x00-\x1F]/g, '').trim().slice(0, 80) || 'Untitled_Model';
+  }
+  function genId() {
+    return 'm3d_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  }
   function formatBytes(b) {
     if (!b) return '0 B';
     if (b < 1024) return b + ' B';
     if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
-    return (b / 1048576).toFixed(2) + ' MB';
+    if (b < 1073741824) return (b / 1048576).toFixed(2) + ' MB';
+    return (b / 1073741824).toFixed(2) + ' GB';
   }
   function setFeedback(el, msg, type) {
+    if (!el) return;
     el.textContent = msg;
     el.className = 'alert alert-' + (type || 'warn');
     el.classList.remove('hidden');
   }
 
-  // Three.js Viewer
+  function openDB() {
+    return new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open(DB_NAME, DB_VER);
+        r.onupgradeneeded = () => {
+          if (!r.result.objectStoreNames.contains(STORE)) {
+            r.result.createObjectStore(STORE, { keyPath: 'id' });
+          }
+        };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    });
+  }
+
+  async function putRec(rec) {
+    try {
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      const db = await openDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(rec);
+        tx.oncomplete = () => res();
+        tx.onerror = () => {
+          if (tx.error && tx.error.name === 'QuotaExceededError') rej(new Error('Storage quota exceeded. Please delete unused 3D models.'));
+          else rej(tx.error || new Error('IndexedDB write failed.'));
+        };
+      });
+    } catch (e) {
+      if (e && String(e.message).includes('quota')) throw e;
+      const idx = memoryLibrary.findIndex((m) => m.id === rec.id);
+      if (idx >= 0) memoryLibrary[idx] = rec; else memoryLibrary.unshift(rec);
+    }
+    return rec;
+  }
+
+  async function getAllRecs() {
+    try {
+      const db = await openDB();
+      return await new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readonly');
+        const rq = tx.objectStore(STORE).getAll();
+        rq.onsuccess = () => res(rq.result || []);
+        rq.onerror = () => rej(rq.error);
+      });
+    } catch { return memoryLibrary.slice(); }
+  }
+
+  async function getRec(id) {
+    const all = await getAllRecs();
+    return all.find((m) => m.id === id) || null;
+  }
+
+  async function deleteRecs(ids) {
+    try {
+      const db = await openDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        const st = tx.objectStore(STORE);
+        ids.forEach((id) => st.delete(id));
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch {
+      const set = new Set(ids);
+      memoryLibrary = memoryLibrary.filter((m) => !set.has(m.id));
+    }
+  }
+
+  async function clearAllRecs() {
+    try {
+      const db = await openDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).clear();
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch { memoryLibrary = []; }
+  }
+
+  function askConfirm(title, message, onConfirm) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = message;
+    pendingConfirmFn = onConfirm;
+    document.getElementById('confirmModal').classList.remove('hidden');
+  }
+
+  // Three.js Viewer (Phase 2 preserved 100%)
   let scene, camera, renderer, controls, ambientLight, dirLight, gridHelper, modelPivot, currentRoot = null, currentMeta = null;
   let wireframe = false, meshVisible = true, showGrid = true, autoRotate = false, bgIndex = 0;
 
@@ -1354,15 +1737,9 @@ html, body {
     modelPivot = new THREE.Group();
     scene.add(modelPivot);
 
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
+    function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
     animate();
-
-    const ro = new ResizeObserver(() => resizeViewer());
-    ro.observe(host);
+    new ResizeObserver(() => resizeViewer()).observe(host);
   }
 
   function resizeViewer() {
@@ -1370,28 +1747,48 @@ html, body {
     if (!host || !renderer || !camera) return;
     const w = host.clientWidth, h = host.clientHeight;
     if (w < 10 || h < 10) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
+  }
+
+  function captureThumb() {
+    if (!renderer || !scene || !camera) return '';
+    try { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/jpeg', 0.72); } catch { return ''; }
   }
 
   function disposeCurrent() {
     if (!currentRoot) return;
-    currentRoot.traverse((o) => {
-      if (o.isMesh) {
-        if (o.geometry) o.geometry.dispose();
-        const ms = Array.isArray(o.material) ? o.material : [o.material];
-        ms.forEach((m) => { if (m && m.dispose) m.dispose(); });
-      }
-    });
-    modelPivot.remove(currentRoot);
-    currentRoot = null;
-    currentMeta = null;
+    currentRoot.traverse((o) => { if (o.isMesh) { if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m && m.dispose) m.dispose(); }); } });
+    modelPivot.remove(currentRoot); currentRoot = null; currentMeta = null;
+  }
+
+  function resetTransformInputs() {
+    ['posX','posY','posZ','rotX','rotY','rotZ'].forEach((k) => { document.getElementById(k+'Range').value = 0; document.getElementById(k+'Num').value = 0; });
+    ['sclX','sclY','sclZ'].forEach((k) => { document.getElementById(k+'Range').value = 1; document.getElementById(k+'Num').value = 1; });
+  }
+  function resetTransforms() {
+    if (!modelPivot) return;
+    modelPivot.position.set(0, 0, 0); modelPivot.rotation.set(0, 0, 0); modelPivot.scale.set(1, 1, 1);
+    resetTransformInputs();
+  }
+  function fitCamera() {
+    if (!camera || !controls) return;
+    if (!currentRoot) { resetCamera(); return; }
+    const box = new THREE.Box3().setFromObject(modelPivot);
+    const sz = box.getSize(new THREE.Vector3()), ct = box.getCenter(new THREE.Vector3());
+    const dist = (Math.max(sz.x, sz.y, sz.z, 1) / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.65;
+    if (typeof controls.setDist === 'function') { controls.target.copy(ct); controls.setDist(dist); }
+    else { camera.position.set(ct.x + dist * 0.65, ct.y + dist * 0.45, ct.z + dist * 0.85); controls.target.copy(ct); }
+    controls.update();
+  }
+  function resetCamera() {
+    if (!camera || !controls) return;
+    if (typeof controls.resetView === 'function') controls.resetView();
+    else { camera.position.set(3.2, 2.2, 3.6); controls.target.set(0, 1.0, 0); }
+    controls.update();
   }
 
   function computeAndShowStats(name, fmt, bytes) {
-    let meshes = 0, verts = 0, tris = 0;
-    const mats = new Set();
+    let meshes = 0, verts = 0, tris = 0; const mats = new Set();
     if (currentRoot) {
       currentRoot.traverse((o) => {
         if (o.isMesh && o.geometry) {
@@ -1400,13 +1797,11 @@ html, body {
           if (pos) verts += pos.count;
           if (o.geometry.index) tris += Math.floor(o.geometry.index.count / 3);
           else if (pos) tris += Math.floor(pos.count / 3);
-          const ms = Array.isArray(o.material) ? o.material : [o.material];
-          ms.forEach((m) => { if (m) mats.add(m.uuid); });
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m) mats.add(m.uuid); });
         }
       });
     }
-    const box = new THREE.Box3().setFromObject(modelPivot);
-    const sz = box.getSize(new THREE.Vector3());
+    const sz = new THREE.Box3().setFromObject(modelPivot).getSize(new THREE.Vector3());
     currentMeta = { name, fmt, bytes };
     document.getElementById('infoName').textContent = name;
     document.getElementById('infoFormat').textContent = fmt;
@@ -1420,92 +1815,44 @@ html, body {
     document.getElementById('viewerEmptyOverlay').classList.add('hidden');
   }
 
-  function resetTransformInputs() {
-    ['posX','posY','posZ','rotX','rotY','rotZ'].forEach((k) => { document.getElementById(k+'Range').value = 0; document.getElementById(k+'Num').value = 0; });
-    ['sclX','sclY','sclZ'].forEach((k) => { document.getElementById(k+'Range').value = 1; document.getElementById(k+'Num').value = 1; });
-  }
-
-  function resetTransforms() {
-    if (!modelPivot) return;
-    modelPivot.position.set(0, 0, 0);
-    modelPivot.rotation.set(0, 0, 0);
-    modelPivot.scale.set(1, 1, 1);
-    resetTransformInputs();
-  }
-
-  function fitCamera() {
-    if (!camera || !controls) return;
-    if (!currentRoot) { resetCamera(); return; }
-    const box = new THREE.Box3().setFromObject(modelPivot);
-    const sz = box.getSize(new THREE.Vector3());
-    const ct = box.getCenter(new THREE.Vector3());
-    const maxDim = Math.max(sz.x, sz.y, sz.z, 1);
-    const dist = (maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.65;
-    if (typeof controls.setDist === 'function') { controls.target.copy(ct); controls.setDist(dist); }
-    else { camera.position.set(ct.x + dist * 0.65, ct.y + dist * 0.45, ct.z + dist * 0.85); controls.target.copy(ct); }
-    controls.update();
-  }
-
-  function resetCamera() {
-    if (!camera || !controls) return;
-    if (typeof controls.resetView === 'function') controls.resetView();
-    else { camera.position.set(3.2, 2.2, 3.6); controls.target.set(0, 1.0, 0); }
-    controls.update();
-  }
-
-  function loadFileIntoViewer(file, displayName) {
+  function loadFileIntoViewer(file, displayName, onThumbReady) {
     const fb = document.getElementById('viewerFeedback');
     const loaderOv = document.getElementById('viewerLoadingOverlay');
     const ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (!SUPPORTED_3D_EXTS.has(ext)) {
-      setFeedback(fb, 'Unsupported 3D format .' + ext + '. Use GLB, GLTF, OBJ, or STL.', 'error');
-      return;
-    }
+    if (!SUPPORTED_3D_EXTS.has(ext)) { setFeedback(fb, 'Unsupported 3D format .' + ext, 'error'); return; }
     loaderOv.classList.remove('hidden');
     document.getElementById('viewerLoadingText').textContent = 'Loading ' + file.name + '...';
     const url = URL.createObjectURL(file);
 
     const finalize = (obj) => {
-      disposeCurrent();
-      resetTransforms();
+      disposeCurrent(); resetTransforms();
       obj.traverse((c) => {
         if (c.isMesh) {
           if (!c.material) c.material = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.48, metalness: 0.2 });
-          const ms = Array.isArray(c.material) ? c.material : [c.material];
-          ms.forEach((m) => { if (c.geometry && c.geometry.attributes && c.geometry.attributes.color) m.vertexColors = true; m.wireframe = wireframe; });
+          (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { if (c.geometry && c.geometry.attributes && c.geometry.attributes.color) m.vertexColors = true; m.wireframe = wireframe; });
           c.visible = meshVisible;
         }
       });
       const b = new THREE.Box3().setFromObject(obj);
-      const sz = b.getSize(new THREE.Vector3());
-      const ct = b.getCenter(new THREE.Vector3());
+      const sz = b.getSize(new THREE.Vector3()), ct = b.getCenter(new THREE.Vector3());
       const s = 2.4 / Math.max(sz.x, sz.y, sz.z, 0.0001);
-      obj.scale.setScalar(s);
-      obj.position.set(-ct.x * s, -b.min.y * s, -ct.z * s);
-      modelPivot.add(obj);
-      currentRoot = obj;
+      obj.scale.setScalar(s); obj.position.set(-ct.x * s, -b.min.y * s, -ct.z * s);
+      modelPivot.add(obj); currentRoot = obj;
       fitCamera();
       computeAndShowStats(displayName || file.name.replace(/\.[^.]+$/, ''), ext.toUpperCase(), file.size);
-      fb.classList.add('hidden');
-      loaderOv.classList.add('hidden');
+      fb.classList.add('hidden'); loaderOv.classList.add('hidden');
       URL.revokeObjectURL(url);
+      if (onThumbReady) setTimeout(() => onThumbReady(captureThumb()), 250);
     };
-
     const fail = (err) => {
-      loaderOv.classList.add('hidden');
-      URL.revokeObjectURL(url);
+      loaderOv.classList.add('hidden'); URL.revokeObjectURL(url);
       setFeedback(fb, 'Failed to load ' + file.name + '. (' + (err && err.message ? err.message : 'Loader error') + ')', 'error');
     };
 
-    if ((ext === 'glb' || ext === 'gltf') && typeof THREE.GLTFLoader === 'function') {
-      new THREE.GLTFLoader().load(url, (g) => finalize(g.scene), undefined, fail);
-    } else if (ext === 'obj' && typeof THREE.OBJLoader === 'function') {
-      new THREE.OBJLoader().load(url, finalize, undefined, fail);
-    } else if (ext === 'stl' && typeof THREE.STLLoader === 'function') {
-      new THREE.STLLoader().load(url, (geo) => { geo.computeVertexNormals(); finalize(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xb8c1ec, roughness: 0.45, metalness: 0.25 }))); }, undefined, fail);
-    } else {
-      fail({ message: '3D loader module unavailable in offline mode; run My3D_AI_Phase2.zip locally.' });
-    }
+    if ((ext === 'glb' || ext === 'gltf') && typeof THREE.GLTFLoader === 'function') new THREE.GLTFLoader().load(url, (g) => finalize(g.scene), undefined, fail);
+    else if (ext === 'obj' && typeof THREE.OBJLoader === 'function') new THREE.OBJLoader().load(url, finalize, undefined, fail);
+    else if (ext === 'stl' && typeof THREE.STLLoader === 'function') new THREE.STLLoader().load(url, (geo) => { geo.computeVertexNormals(); finalize(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xb8c1ec, roughness: 0.45, metalness: 0.25 }))); }, undefined, fail);
+    else fail({ message: '3D loader unavailable offline.' });
   }
 
   function switchView(viewId) {
@@ -1513,141 +1860,372 @@ html, body {
     document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === viewId));
     document.querySelectorAll('.bottom-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === viewId));
     if (viewId === 'viewer') requestAnimationFrame(resizeViewer);
+    if (viewId === 'library') renderLibrary();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  async function importAndSaveModel(file, openInViewer) {
+    const libFb = document.getElementById('libFeedback');
+    const progWrap = document.getElementById('libImportProgressWrap');
+    const progBar = document.getElementById('libImportBar');
+    const progPct = document.getElementById('libImportPct');
+    const progText = document.getElementById('libImportStatusText');
+
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!SUPPORTED_3D_EXTS.has(ext)) {
+      setFeedback(libFb, 'Unsupported format ".' + ext + '". Supported: GLB, GLTF, OBJ, STL.', 'error');
+      return;
+    }
+    if (file.size <= 0 || file.size > MAX_MODEL_BYTES) {
+      setFeedback(libFb, 'File size must be between 1 byte and 100 MB.', 'error');
+      return;
+    }
+
+    progWrap.classList.remove('hidden');
+    progBar.style.width = '35%'; progPct.textContent = '35%'; progText.textContent = 'Validating & saving ' + file.name + ' to IndexedDB...';
+
+    const now = Date.now();
+    const rec = {
+      id: genId(),
+      name: sanitizeName(file.name.replace(/\.[^.]+$/, '')),
+      originalFileName: sanitizeName(file.name),
+      format: ext,
+      fileBlob: file,
+      thumbnail: '',
+      fileSize: file.size,
+      dateCreated: now,
+      dateModified: now,
+      lastViewed: openInViewer ? now : 0,
+      isFavorite: false,
+      category: 'Game Asset',
+      tags: [ext.toUpperCase()],
+      source: 'imported',
+    };
+
+    try {
+      await putRec(rec);
+      progBar.style.width = '100%'; progPct.textContent = '100%'; progText.textContent = 'Saved successfully!';
+      setTimeout(() => progWrap.classList.add('hidden'), 900);
+      const gltfNote = ext === 'gltf' ? ' Note: .gltf files with external .bin/textures work best when exported as self-contained .glb.' : '';
+      setFeedback(libFb, 'Imported "' + rec.name + '" (' + formatBytes(rec.fileSize) + ') into IndexedDB.' + gltfNote, 'info');
+
+      if (openInViewer) {
+        switchView('viewer');
+        loadFileIntoViewer(file, rec.name, async (thumb) => {
+          if (thumb) { rec.thumbnail = thumb; await putRec(rec); renderLibrary(); }
+        });
+      }
+      renderLibrary();
+    } catch (err) {
+      progWrap.classList.add('hidden');
+      setFeedback(libFb, err.message || 'Failed to save model.', 'error');
+    }
+  }
+
+  async function updateStoragePanel(all) {
+    const totalBytes = all.reduce((s, m) => s + (m.fileSize || 0), 0);
+    document.getElementById('stSavedCount').textContent = String(all.length);
+    document.getElementById('stFilesSize').textContent = formatBytes(totalBytes);
+    const selBtn = document.getElementById('btnClearSelected');
+    selBtn.textContent = '🗑️ Delete Selected (' + selectedIds.size + ')';
+    selBtn.disabled = selectedIds.size === 0;
+
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        const est = await navigator.storage.estimate();
+        const usage = est.usage || totalBytes;
+        const quota = est.quota || 0;
+        document.getElementById('stBrowserUsage').textContent = formatBytes(usage);
+        document.getElementById('stBrowserAvail').textContent = quota ? formatBytes(Math.max(0, quota - usage)) : 'Supported';
+        const pct = quota ? Math.min(100, Math.max(2, (usage / quota) * 100)) : 0;
+        document.getElementById('stMeterFill').style.width = pct.toFixed(1) + '%';
+      } else {
+        document.getElementById('stBrowserUsage').textContent = formatBytes(totalBytes);
+        document.getElementById('stBrowserAvail').textContent = 'Not reported';
+      }
+    } catch {
+      document.getElementById('stBrowserUsage').textContent = formatBytes(totalBytes);
+      document.getElementById('stBrowserAvail').textContent = 'Not reported';
+    }
+  }
+
   async function renderLibrary() {
-    const grid = document.getElementById('libraryGrid');
-    const empty = document.getElementById('libraryEmpty');
-    const all = await listModels();
+    const all = await getAllRecs();
+    const dayAgo = Date.now() - 86400000;
     document.getElementById('homeLibraryCount').textContent = String(all.length);
+    document.getElementById('statTotal').textContent = String(all.length);
+    document.getElementById('statRecentAdded').textContent = String(all.filter((m) => m.dateCreated >= dayAgo).length);
+    document.getElementById('statRecentViewed').textContent = String(all.filter((m) => m.lastViewed > 0).length);
+    document.getElementById('statFavorites').textContent = String(all.filter((m) => m.isFavorite).length);
+    document.getElementById('statImported').textContent = String(all.filter((m) => m.source !== 'generated').length);
+    document.getElementById('statGenerated').textContent = String(all.filter((m) => m.source === 'generated').length);
+
+    updateStoragePanel(all);
+
     const q = (document.getElementById('librarySearch').value || '').trim().toLowerCase();
     const sort = document.getElementById('librarySort').value;
-    const items = all.filter((m) => m.name.toLowerCase().includes(q) || m.format.includes(q));
-    items.sort((a, b) => (sort === 'oldest' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt));
+
+    let items = all.filter((m) => {
+      if (activeFilter === 'favorites' && !m.isFavorite) return false;
+      if (activeFilter === 'imported' && m.source === 'generated') return false;
+      if (activeFilter === 'recent' && m.dateCreated < dayAgo) return false;
+      if (['glb', 'gltf', 'obj', 'stl'].includes(activeFilter) && m.format !== activeFilter) return false;
+      if (!q) return true;
+      const hay = [m.name, m.originalFileName, m.category, m.format, (m.tags || []).join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    items.sort((a, b) => {
+      if (sort === 'oldest') return a.dateCreated - b.dateCreated;
+      if (sort === 'name') return a.name.localeCompare(b.name);
+      if (sort === 'largest') return (b.fileSize || 0) - (a.fileSize || 0);
+      if (sort === 'smallest') return (a.fileSize || 0) - (b.fileSize || 0);
+      return b.dateCreated - a.dateCreated;
+    });
+
+    const grid = document.getElementById('libraryGrid');
+    const empty = document.getElementById('libraryEmpty');
     grid.innerHTML = '';
     empty.classList.toggle('hidden', items.length > 0);
+
     items.forEach((item) => {
       const card = document.createElement('div');
-      card.className = 'library-card';
+      card.className = 'lib-card';
+      const checked = selectedIds.has(item.id) ? 'checked' : '';
+      const thumbInner = item.thumbnail
+        ? `<img src="${item.thumbnail}" alt="${item.name}" />`
+        : `<div style="font-size:2.2rem;">🧊</div>`;
+
       card.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="font-size:0.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.name}</strong>
-          <span class="chip" style="margin:0;">.${item.format.toUpperCase()}</span>
+        <div class="lib-card-thumb" data-open="1">
+          <input type="checkbox" class="lib-select-chk" ${checked} aria-label="Select model" />
+          <button type="button" class="lib-fav-btn ${item.isFavorite ? 'active' : ''}" title="Toggle Favorite">${item.isFavorite ? '♥' : '♡'}</button>
+          ${thumbInner}
         </div>
-        <div style="font-size:0.76rem; color:var(--text-secondary);">${formatBytes(item.size)} • ${new Date(item.createdAt).toLocaleDateString()}</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" class="btn btn-secondary" data-act="view" style="padding:7px 10px; font-size:0.78rem;">Open in 3D</button>
-          <button type="button" class="btn btn-secondary" data-act="rename" style="padding:7px 10px; font-size:0.78rem;">Rename</button>
-          <button type="button" class="btn btn-secondary" data-act="download" style="padding:7px 10px; font-size:0.78rem;">Download</button>
-          <button type="button" class="btn btn-danger" data-act="delete" style="padding:7px 10px; font-size:0.78rem;">Delete</button>
+        <div class="lib-card-body">
+          <div class="lib-card-head">
+            <div style="min-width:0;">
+              <div class="lib-card-title">${item.name}</div>
+              <div style="font-size:0.73rem; color:#94a3b8; margin-top:2px;">.${item.format.toUpperCase()} • ${formatBytes(item.fileSize)} • ${new Date(item.dateCreated).toLocaleDateString()}</div>
+            </div>
+            <div class="lib-menu-wrap">
+              <button type="button" class="lib-dots-btn" aria-label="Model actions">⋮</button>
+              <div class="lib-dropdown hidden">
+                <button type="button" data-act="open">🧊 Open in 3D Viewer</button>
+                <button type="button" data-act="rename">✏️ Rename / Edit</button>
+                <button type="button" data-act="download">⬇️ Download</button>
+                <button type="button" data-act="duplicate">📄 Duplicate</button>
+                <button type="button" data-act="favorite">${item.isFavorite ? '💔 Unfavorite' : '❤️ Favorite'}</button>
+                <button type="button" class="danger" data-act="delete">🗑️ Delete</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <span class="chip" style="margin:0; font-size:0.68rem;">${item.category || 'Game Asset'}</span>
+          </div>
         </div>
       `;
-      card.querySelector('[data-act="view"]').addEventListener('click', () => {
+
+      const openModel = () => {
         switchView('viewer');
-        loadFileIntoViewer(new File([item.blob], item.filename || item.name + '.' + item.format), item.name);
+        const f = new File([item.fileBlob], item.originalFileName || (item.name + '.' + item.format));
+        loadFileIntoViewer(f, item.name, async (thumb) => {
+          item.lastViewed = Date.now();
+          if (thumb) item.thumbnail = thumb;
+          await putRec(item);
+          renderLibrary();
+        });
+      };
+
+      card.querySelector('.lib-select-chk').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (e.target.checked) selectedIds.add(item.id); else selectedIds.delete(item.id);
+        updateStoragePanel(all);
       });
-      card.querySelector('[data-act="rename"]').addEventListener('click', () => {
+      card.querySelector('.lib-fav-btn').addEventListener('click', async (e) => {
+        e.stopPropagation();
+        item.isFavorite = !item.isFavorite; item.dateModified = Date.now();
+        await putRec(item); renderLibrary();
+      });
+      card.querySelector('[data-open="1"]').addEventListener('click', openModel);
+
+      const menu = card.querySelector('.lib-dropdown');
+      card.querySelector('.lib-dots-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.lib-dropdown').forEach((d) => { if (d !== menu) d.classList.add('hidden'); });
+        menu.classList.toggle('hidden');
+      });
+
+      menu.querySelector('[data-act="open"]').addEventListener('click', () => { menu.classList.add('hidden'); openModel(); });
+      menu.querySelector('[data-act="rename"]').addEventListener('click', () => {
+        menu.classList.add('hidden');
         renameTargetId = item.id;
         document.getElementById('renameInput').value = item.name;
+        document.getElementById('renameCategoryInput').value = item.category || 'Game Asset';
+        document.getElementById('renameTagsInput').value = (item.tags || []).join(', ');
         document.getElementById('renameModal').classList.remove('hidden');
       });
-      card.querySelector('[data-act="download"]').addEventListener('click', () => {
-        const u = URL.createObjectURL(item.blob); const a = document.createElement('a'); a.href = u; a.download = item.name + '.' + item.format; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+      menu.querySelector('[data-act="download"]').addEventListener('click', () => {
+        menu.classList.add('hidden');
+        const u = URL.createObjectURL(item.fileBlob);
+        const a = document.createElement('a'); a.href = u; a.download = sanitizeName(item.name) + '.' + item.format; a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1200);
       });
-      card.querySelector('[data-act="delete"]').addEventListener('click', async () => { await deleteModel(item.id); renderLibrary(); });
+      menu.querySelector('[data-act="duplicate"]').addEventListener('click', async () => {
+        menu.classList.add('hidden');
+        const now = Date.now();
+        await putRec({ ...item, id: genId(), name: sanitizeName(item.name + ' (Copy)'), dateCreated: now, dateModified: now, lastViewed: 0, isFavorite: false });
+        renderLibrary();
+      });
+      menu.querySelector('[data-act="favorite"]').addEventListener('click', async () => {
+        menu.classList.add('hidden');
+        item.isFavorite = !item.isFavorite; item.dateModified = Date.now();
+        await putRec(item); renderLibrary();
+      });
+      menu.querySelector('[data-act="delete"]').addEventListener('click', () => {
+        menu.classList.add('hidden');
+        askConfirm('Delete Model?', 'Permanently delete "' + item.name + '" from IndexedDB storage?', async () => {
+          selectedIds.delete(item.id);
+          await deleteRecs([item.id]);
+          renderLibrary();
+        });
+      });
+
       grid.appendChild(card);
     });
   }
+
+  window.addEventListener('click', () => {
+    document.querySelectorAll('.lib-dropdown').forEach((d) => d.classList.add('hidden'));
+  });
 
   window.addEventListener('load', () => {
     initViewer();
     document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
 
-    const vInput = document.getElementById('viewerFileInput');
-    document.getElementById('btnViewerImport').addEventListener('click', () => vInput.click());
-    vInput.addEventListener('change', async (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      loadFileIntoViewer(f);
-      await saveModel(f);
-      renderLibrary();
-      vInput.value = '';
+    // Library Filter Pills
+    document.querySelectorAll('#libFilterRow .lib-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('#libFilterRow .lib-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderLibrary();
+      });
     });
 
+    const libIn = document.getElementById('libraryImportInput');
+    document.getElementById('btnLibraryImport').addEventListener('click', () => libIn.click());
+    libIn.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) importAndSaveModel(e.target.files[0], false); libIn.value = ''; });
+    document.getElementById('librarySearch').addEventListener('input', renderLibrary);
+    document.getElementById('librarySort').addEventListener('change', renderLibrary);
+
+    // Storage Management buttons
+    document.getElementById('btnClearSelected').addEventListener('click', () => {
+      if (selectedIds.size === 0) return;
+      const ids = Array.from(selectedIds);
+      askConfirm('Delete Selected Models?', 'Permanently delete ' + ids.length + ' selected model(s) from IndexedDB?', async () => {
+        await deleteRecs(ids); selectedIds.clear(); renderLibrary();
+      });
+    });
+    document.getElementById('btnDeleteAllModels').addEventListener('click', () => {
+      askConfirm('Delete All Models?', 'This will permanently erase every 3D model saved in your local browser library. Continue?', async () => {
+        await clearAllRecs(); selectedIds.clear(); renderLibrary();
+      });
+    });
+    document.getElementById('btnExportMeta').addEventListener('click', async () => {
+      const all = await getAllRecs();
+      const safe = all.map(({ fileBlob, thumbnail, ...m }) => m);
+      const blob = new Blob([JSON.stringify({ app: 'My3D AI', exportedAt: new Date().toISOString(), count: safe.length, models: safe }, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'my3d_ai_metadata.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1200);
+      setFeedback(document.getElementById('libFeedback'), 'Exported metadata for ' + safe.length + ' model(s).', 'info');
+    });
+    const metaIn = document.getElementById('importMetaInput');
+    document.getElementById('btnImportMeta').addEventListener('click', () => metaIn.click());
+    metaIn.addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        if (!parsed || !Array.isArray(parsed.models)) throw new Error('Invalid metadata JSON.');
+        let updated = 0;
+        for (const item of parsed.models) {
+          const ex = await getRec(item.id);
+          if (ex) {
+            ex.name = sanitizeName(item.name || ex.name);
+            ex.category = sanitizeName(item.category || ex.category);
+            ex.isFavorite = Boolean(item.isFavorite);
+            if (Array.isArray(item.tags)) ex.tags = item.tags.map(sanitizeName).filter(Boolean);
+            ex.dateModified = Date.now();
+            await putRec(ex); updated++;
+          }
+        }
+        setFeedback(document.getElementById('libFeedback'), 'Updated metadata for ' + updated + ' matching local model(s).', 'info');
+        renderLibrary();
+      } catch (err) {
+        setFeedback(document.getElementById('libFeedback'), err.message || 'Metadata import failed.', 'error');
+      }
+      metaIn.value = '';
+    });
+
+    // Modals
+    document.getElementById('btnCancelRename').addEventListener('click', () => document.getElementById('renameModal').classList.add('hidden'));
+    document.getElementById('btnConfirmRename').addEventListener('click', async () => {
+      const rec = renameTargetId ? await getRec(renameTargetId) : null;
+      if (rec) {
+        rec.name = sanitizeName(document.getElementById('renameInput').value);
+        rec.category = sanitizeName(document.getElementById('renameCategoryInput').value);
+        rec.tags = document.getElementById('renameTagsInput').value.split(',').map(sanitizeName).filter(Boolean);
+        rec.dateModified = Date.now();
+        await putRec(rec); renderLibrary();
+      }
+      document.getElementById('renameModal').classList.add('hidden');
+    });
+    document.getElementById('btnCancelConfirm').addEventListener('click', () => { pendingConfirmFn = null; document.getElementById('confirmModal').classList.add('hidden'); });
+    document.getElementById('btnAcceptConfirm').addEventListener('click', async () => {
+      const fn = pendingConfirmFn; pendingConfirmFn = null;
+      document.getElementById('confirmModal').classList.add('hidden');
+      if (fn) await fn();
+    });
+
+    // Viewer Import & Drag/Drop (auto-saves + captures thumbnail!)
+    const vInput = document.getElementById('viewerFileInput');
+    document.getElementById('btnViewerImport').addEventListener('click', () => vInput.click());
+    vInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) importAndSaveModel(e.target.files[0], true); vInput.value = ''; });
     const stage = document.getElementById('viewerStage');
     stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.style.outline = '2px dashed #7568ff'; });
     stage.addEventListener('dragleave', () => { stage.style.outline = 'none'; });
-    stage.addEventListener('drop', async (e) => {
-      e.preventDefault(); stage.style.outline = 'none';
-      const f = e.dataTransfer.files && e.dataTransfer.files[0];
-      if (!f) return;
-      loadFileIntoViewer(f);
-      await saveModel(f);
-      renderLibrary();
-    });
+    stage.addEventListener('drop', (e) => { e.preventDefault(); stage.style.outline = 'none'; if (e.dataTransfer.files && e.dataTransfer.files[0]) importAndSaveModel(e.dataTransfer.files[0], true); });
 
+    // Viewer Toolbar & Transforms
     document.getElementById('btnViewerRotateStep').addEventListener('click', () => { if (modelPivot) modelPivot.rotation.y += Math.PI / 4; });
-    document.getElementById('btnViewerZoomIn').addEventListener('click', () => {
-      if (typeof controls.getDist === 'function') controls.setDist(controls.getDist() * 0.8);
-      else { const d = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(0.8); camera.position.copy(controls.target).add(d); }
-      controls.update();
-    });
-    document.getElementById('btnViewerZoomOut').addEventListener('click', () => {
-      if (typeof controls.getDist === 'function') controls.setDist(controls.getDist() * 1.25);
-      else { const d = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(1.25); camera.position.copy(controls.target).add(d); }
-      controls.update();
-    });
+    document.getElementById('btnViewerZoomIn').addEventListener('click', () => { if (typeof controls.getDist === 'function') controls.setDist(controls.getDist() * 0.8); else { const d = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(0.8); camera.position.copy(controls.target).add(d); } controls.update(); });
+    document.getElementById('btnViewerZoomOut').addEventListener('click', () => { if (typeof controls.getDist === 'function') controls.setDist(controls.getDist() * 1.25); else { const d = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(1.25); camera.position.copy(controls.target).add(d); } controls.update(); });
     document.getElementById('btnViewerFit').addEventListener('click', fitCamera);
     document.getElementById('btnViewerResetCam').addEventListener('click', resetCamera);
     document.getElementById('btnViewerGrid').addEventListener('click', (e) => { showGrid = !showGrid; if (gridHelper) gridHelper.visible = showGrid; e.currentTarget.classList.toggle('active', showGrid); });
-    document.getElementById('btnViewerWireframe').addEventListener('click', (e) => {
-      wireframe = !wireframe;
-      if (currentRoot) currentRoot.traverse((c) => { if (c.isMesh && c.material) { (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { m.wireframe = wireframe; }); } });
-      e.currentTarget.classList.toggle('active', wireframe);
-    });
+    document.getElementById('btnViewerWireframe').addEventListener('click', (e) => { wireframe = !wireframe; if (currentRoot) currentRoot.traverse((c) => { if (c.isMesh && c.material) (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { m.wireframe = wireframe; }); }); e.currentTarget.classList.toggle('active', wireframe); });
     document.getElementById('btnViewerAutoRotate').addEventListener('click', (e) => { autoRotate = !autoRotate; if (controls) controls.autoRotate = autoRotate; e.currentTarget.classList.toggle('active', autoRotate); });
-    document.getElementById('btnViewerBg').addEventListener('click', (e) => {
-      bgIndex = (bgIndex + 1) % BG_PRESETS.length;
-      const p = BG_PRESETS[bgIndex];
-      if (scene) scene.background = new THREE.Color(p.color);
-      document.getElementById('bgColorPicker').value = p.color;
-      e.currentTarget.textContent = 'BG: ' + p.label;
-    });
-    document.getElementById('btnViewerFullscreen').addEventListener('click', () => {
-      const card = document.getElementById('editorViewportCard');
-      if (!document.fullscreenElement) card.requestFullscreen && card.requestFullscreen().catch(() => {});
-      else document.exitFullscreen && document.exitFullscreen().catch(() => {});
-    });
-
+    document.getElementById('btnViewerBg').addEventListener('click', (e) => { bgIndex = (bgIndex + 1) % BG_PRESETS.length; const p = BG_PRESETS[bgIndex]; if (scene) scene.background = new THREE.Color(p.color); document.getElementById('bgColorPicker').value = p.color; e.currentTarget.textContent = 'BG: ' + p.label; });
+    document.getElementById('btnViewerFullscreen').addEventListener('click', () => { const card = document.getElementById('editorViewportCard'); if (!document.fullscreenElement) card.requestFullscreen && card.requestFullscreen().catch(() => {}); else document.exitFullscreen && document.exitFullscreen().catch(() => {}); });
     document.getElementById('btnViewerExportGlb').addEventListener('click', () => {
       const fb = document.getElementById('viewerFeedback');
-      if (!currentRoot) { setFeedback(fb, 'No 3D model loaded to export.', 'error'); return; }
-      if (typeof THREE.GLTFExporter !== 'function') { setFeedback(fb, 'GLTFExporter requires network CDN or running My3D_AI_Phase2.zip locally.', 'warn'); return; }
+      if (!currentRoot) { setFeedback(fb, 'No 3D model loaded.', 'error'); return; }
+      if (typeof THREE.GLTFExporter !== 'function') { setFeedback(fb, 'GLTFExporter unavailable offline.', 'warn'); return; }
       new THREE.GLTFExporter().parse(modelPivot, (res) => {
         const blob = new Blob([res], { type: 'model/gltf-binary' });
-        const fname = (currentMeta ? currentMeta.name : 'my3d_model').replace(/[^a-zA-Z0-9_-]/g, '_') + '.glb';
+        const fname = sanitizeName(currentMeta ? currentMeta.name : 'my3d_model') + '.glb';
         const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = fname; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1200);
-        setFeedback(fb, 'Exported ' + fname + ' (' + formatBytes(blob.size) + ') successfully!', 'info');
+        setFeedback(fb, 'Exported ' + fname + ' (' + formatBytes(blob.size) + ')!', 'info');
       }, { binary: true });
     });
-
-    document.getElementById('matColorPicker').addEventListener('input', (e) => {
-      if (!currentRoot) return;
-      const col = new THREE.Color(e.target.value);
-      currentRoot.traverse((c) => { if (c.isMesh && c.material) { (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { if (m.color) m.color.copy(col); }); } });
-    });
+    document.getElementById('matColorPicker').addEventListener('input', (e) => { if (!currentRoot) return; const col = new THREE.Color(e.target.value); currentRoot.traverse((c) => { if (c.isMesh && c.material) (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => { if (m.color) m.color.copy(col); }); }); });
     document.getElementById('bgColorPicker').addEventListener('input', (e) => { if (scene) scene.background = new THREE.Color(e.target.value); });
     document.getElementById('chkMeshVisible').addEventListener('change', (e) => { meshVisible = e.target.checked; if (currentRoot) currentRoot.traverse((c) => { if (c.isMesh) c.visible = meshVisible; }); });
     document.getElementById('ambientSlider').addEventListener('input', (e) => { if (ambientLight) ambientLight.intensity = Number(e.target.value); });
     document.getElementById('dirSlider').addEventListener('input', (e) => { if (dirLight) dirLight.intensity = Number(e.target.value); });
-
     function bindTriple(prefix, fn) {
       const apply = () => fn(Number(document.getElementById(prefix+'XNum').value), Number(document.getElementById(prefix+'YNum').value), Number(document.getElementById(prefix+'ZNum').value));
       ['X','Y','Z'].forEach((a) => {
         const r = document.getElementById(prefix+a+'Range'), n = document.getElementById(prefix+a+'Num');
-        r.addEventListener('input', () => { n.value = r.value; apply(); });
-        n.addEventListener('input', () => { r.value = n.value; apply(); });
+        r.addEventListener('input', () => { n.value = r.value; apply(); }); n.addEventListener('input', () => { r.value = n.value; apply(); });
       });
     }
     bindTriple('pos', (x, y, z) => { if (modelPivot) modelPivot.position.set(x, y, z); });
@@ -1656,55 +2234,34 @@ html, body {
     document.getElementById('btnCenterModel').addEventListener('click', () => { if (modelPivot) modelPivot.position.set(0, 0, 0); ['X','Y','Z'].forEach((a) => { document.getElementById('pos'+a+'Range').value = 0; document.getElementById('pos'+a+'Num').value = 0; }); fitCamera(); });
     document.getElementById('btnResetTransforms').addEventListener('click', resetTransforms);
 
-    // Phase 1 views preserved
-    const textInput = document.getElementById('textPromptInput');
-    const textFb = document.getElementById('textTo3dFeedback');
+    // Phase 1 forms preserved
+    const textInput = document.getElementById('textPromptInput'), textFb = document.getElementById('textTo3dFeedback');
     document.querySelectorAll('#examplePromptChips .chip').forEach((c) => c.addEventListener('click', () => { textInput.value = c.dataset.prompt; }));
     document.getElementById('textTo3dForm').addEventListener('submit', (e) => { e.preventDefault(); if (textInput.value.trim().length < 5) setFeedback(textFb, 'Please enter at least 5 characters.', 'error'); else setFeedback(textFb, 'Connect your FastAPI backend in Phase 4 & 5 to run real Text-to-3D generation.', 'warn'); });
-
     const imgGallery = document.getElementById('imageGalleryInput'), imgCamera = document.getElementById('imageCameraInput'), imgFb = document.getElementById('imageTo3dFeedback');
     function handleImg(f) {
       if (!f) return;
       if (!ALLOWED_IMAGE_TYPES.has(f.type)) { setFeedback(imgFb, 'Invalid format. Use JPG, PNG, or WEBP.', 'error'); return; }
       if (f.size > MAX_IMAGE_BYTES) { setFeedback(imgFb, 'Image exceeds 15 MB.', 'error'); return; }
-      selectedImageFile = f;
-      document.getElementById('imagePreviewEl').src = URL.createObjectURL(f);
+      selectedImageFile = f; document.getElementById('imagePreviewEl').src = URL.createObjectURL(f);
       document.getElementById('imageMetaText').textContent = f.name + ' (' + formatBytes(f.size) + ')';
-      document.getElementById('imagePlaceholder').classList.add('hidden');
-      document.getElementById('imagePreviewBox').classList.remove('hidden');
-      imgFb.classList.add('hidden');
+      document.getElementById('imagePlaceholder').classList.add('hidden'); document.getElementById('imagePreviewBox').classList.remove('hidden'); imgFb.classList.add('hidden');
     }
     const dz = document.getElementById('imageDropzone');
-    dz.addEventListener('click', () => imgGallery.click());
-    dz.addEventListener('dragover', (e) => e.preventDefault());
-    dz.addEventListener('drop', (e) => { e.preventDefault(); handleImg(e.dataTransfer.files && e.dataTransfer.files[0]); });
-    document.getElementById('btnPickGallery').addEventListener('click', () => imgGallery.click());
-    document.getElementById('btnPickCamera').addEventListener('click', () => imgCamera.click());
-    imgGallery.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0]));
-    imgCamera.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0]));
+    dz.addEventListener('click', () => imgGallery.click()); dz.addEventListener('dragover', (e) => e.preventDefault()); dz.addEventListener('drop', (e) => { e.preventDefault(); handleImg(e.dataTransfer.files && e.dataTransfer.files[0]); });
+    document.getElementById('btnPickGallery').addEventListener('click', () => imgGallery.click()); document.getElementById('btnPickCamera').addEventListener('click', () => imgCamera.click());
+    imgGallery.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0])); imgCamera.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0]));
     document.getElementById('imageTo3dForm').addEventListener('submit', (e) => { e.preventDefault(); if (!selectedImageFile) setFeedback(imgFb, 'Select an image first.', 'error'); else setFeedback(imgFb, 'Connect your FastAPI backend in Phase 4 & 5 to run real Image-to-3D generation.', 'warn'); });
-
     const texIn = document.getElementById('textureModelInput'), texFb = document.getElementById('textureFeedback');
     texIn.addEventListener('change', () => { const f = texIn.files && texIn.files[0]; document.getElementById('textureModelInfo').textContent = f ? 'Selected: ' + f.name + ' (' + formatBytes(f.size) + ')' : ''; });
     document.getElementById('textureForm').addEventListener('submit', (e) => { e.preventDefault(); if (!texIn.files || !texIn.files[0]) setFeedback(texFb, 'Upload a 3D model first.', 'error'); else setFeedback(texFb, 'Connect your FastAPI backend in Phase 4 & 6 for real AI texture generation.', 'warn'); });
-
-    const libIn = document.getElementById('libraryImportInput');
-    document.getElementById('btnLibraryImport').addEventListener('click', () => libIn.click());
-    libIn.addEventListener('change', async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; await saveModel(f); renderLibrary(); libIn.value = ''; });
-    document.getElementById('librarySearch').addEventListener('input', renderLibrary);
-    document.getElementById('librarySort').addEventListener('change', renderLibrary);
-
-    document.getElementById('btnCancelRename').addEventListener('click', () => document.getElementById('renameModal').classList.add('hidden'));
-    document.getElementById('btnConfirmRename').addEventListener('click', async () => { const v = document.getElementById('renameInput').value.trim(); if (renameTargetId && v) { await renameModel(renameTargetId, v); renderLibrary(); } document.getElementById('renameModal').classList.add('hidden'); });
-
     const setFb = document.getElementById('settingsFeedback');
     document.getElementById('btnSaveSettings').addEventListener('click', () => setFeedback(setFb, 'Backend URL saved for Phase 4 FastAPI integration.', 'info'));
-    document.getElementById('btnTestHealth').addEventListener('click', () => setFeedback(setFb, 'FastAPI backend will be added in Phase 4.', 'warn'));
+    document.getElementById('btnTestHealth').addEventListener('click', () => setFeedback(setFb, 'FastAPI backend will be built in Phase 4.', 'warn'));
 
     renderLibrary();
   });
 })();
 </script>
-
 </body>
 </html>
