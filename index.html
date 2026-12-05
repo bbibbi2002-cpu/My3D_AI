@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050712" />
+  <title>My3D AI — Mobile-First Open-Source 3D Creation Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="assets/icons/logo.svg" alt="My3D AI Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title">My3D <span>AI</span></div>
+          <div class="brand-sub">Open-Source 3D Studio</div>
+        </div>
+      </div>
+
+      <button class="nav-btn active" data-view="home">🏠 Home</button>
+      <button class="nav-btn" data-view="text-to-3d">✨ Text to 3D</button>
+      <button class="nav-btn" data-view="image-to-3d">📷 Image to 3D</button>
+      <button class="nav-btn" data-view="ai-texture">🎨 AI Texture</button>
+      <button class="nav-btn" data-view="viewer">🧊 3D Viewer</button>
+      <button class="nav-btn" data-view="library">📚 My Library</button>
+      <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="mobile-brand">
+          <img src="assets/icons/logo.svg" alt="My3D AI Logo" class="brand-logo" />
+          <div class="brand-title">My3D <span>AI</span></div>
+        </div>
+
+        <button id="backendStatusPill" class="status-pill" type="button" data-view="settings">
+          <span class="status-dot"></span>
+          <span id="backendStatusText">AI Backend: Not Configured</span>
+        </button>
+      </header>
+
+      <!-- Workspace Views -->
+      <main class="view-container">
+        <!-- 1. HOME DASHBOARD -->
+        <section id="view-home" class="view active">
+          <div class="hero-card">
+            <div class="hero-badge">Free &amp; Open-Source • Phase 2 Three.js Engine Active</div>
+            <h1>Create, Inspect &amp; Export 3D Game Assets on Any Device</h1>
+            <p>
+              My3D AI combines a real-time Three.js 3D editor (GLB, GLTF, OBJ, STL import &amp; GLB export)
+              and offline IndexedDB library with configurable open-source AI backends.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn btn-primary" type="button" data-view="viewer">🧊 Open 3D Viewer</button>
+              <button class="btn btn-secondary" type="button" data-view="text-to-3d">✨ Text to 3D</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:18px;">
+            <button class="feature-tile" type="button" data-view="text-to-3d">
+              <div class="tile-icon">✨</div>
+              <h3>Text to 3D</h3>
+              <p>Send prompts to an open-source 3D inference backend.</p>
+            </button>
+            <button class="feature-tile" type="button" data-view="image-to-3d">
+              <div class="tile-icon">📷</div>
+              <h3>Image to 3D</h3>
+              <p>Upload gallery photos or capture via Android camera.</p>
+            </button>
+            <button class="feature-tile" type="button" data-view="ai-texture">
+              <div class="tile-icon">🎨</div>
+              <h3>AI Texture</h3>
+              <p>Generate and apply PBR textures to 3D meshes.</p>
+            </button>
+            <button class="feature-tile" type="button" data-view="library">
+              <div class="tile-icon">📚</div>
+              <h3>My Library</h3>
+              <p><span id="homeLibraryCount">0</span> local 3D projects saved in IndexedDB.</p>
+            </button>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:8px;">✅ Works Locally Right Now (Free Mode)</h3>
+              <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.6;">
+                Full Three.js WebGL 3D Viewer (GLB/GLTF/OBJ/STL), touch rotate/pinch-zoom/pan, live mesh
+                metrics, lighting/material/transform controls, GLB export, and IndexedDB library work offline.
+              </p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:8px;">⚡ Requires External AI Backend</h3>
+              <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.6;">
+                Real Text-to-3D, Image-to-3D, and AI Texture generation require connecting your FastAPI
+                backend (Phase 4 &amp; 5) in <strong>Settings</strong>. My3D AI never fakes generated 3D models.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TEXT TO 3D WORKSPACE -->
+        <section id="view-text-to-3d" class="view">
+          <div class="section-header">
+            <h2>✨ Text to 3D Generation</h2>
+            <p>Describe your 3D asset and submit to your configured open-source AI backend.</p>
+          </div>
+          <div class="card">
+            <form id="textTo3dForm">
+              <label class="label" for="textPromptInput">3D Asset Prompt</label>
+              <textarea
+                id="textPromptInput"
+                class="textarea"
+                placeholder="A realistic fantasy dragon with detailed scales, four legs, large wings, and glowing blue eyes."
+                maxlength="600"
+              ></textarea>
+
+              <div class="chip-row" id="examplePromptChips">
+                <button type="button" class="chip" data-prompt="A realistic fantasy dragon with detailed scales, four legs, large wings, and glowing blue eyes.">🐉 Fantasy Dragon</button>
+                <button type="button" class="chip" data-prompt="A futuristic sci-fi armored rover vehicle with rugged tires and glowing blue headlights.">🚙 Sci-Fi Rover</button>
+                <button type="button" class="chip" data-prompt="A medieval stone watchtower with wooden roof and iron gate, game-ready PBR asset.">🏰 Watchtower</button>
+              </div>
+
+              <button id="btnGenerateText3d" type="submit" class="btn btn-primary btn-block">
+                ✨ Generate 3D Model
+              </button>
+              <div id="textTo3dFeedback" class="alert hidden"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. IMAGE TO 3D WORKSPACE -->
+        <section id="view-image-to-3d" class="view">
+          <div class="section-header">
+            <h2>📷 Image to 3D Generation</h2>
+            <p>Upload a JPG, JPEG, PNG, or WEBP photo from gallery or Android camera (max 15 MB).</p>
+          </div>
+          <div class="card">
+            <form id="imageTo3dForm">
+              <input id="imageGalleryInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden" />
+              <input id="imageCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+
+              <div id="imageDropzone" class="dropzone">
+                <div id="imagePlaceholder">
+                  <div style="font-size:2rem; margin-bottom:8px;">📷</div>
+                  <p style="font-weight:600; margin-bottom:4px;">Tap to select an image or drag &amp; drop</p>
+                  <p style="font-size:0.78rem; color:var(--text-secondary);">JPG, JPEG, PNG, WEBP • Up to 15 MB</p>
+                </div>
+                <div id="imagePreviewBox" class="hidden">
+                  <img id="imagePreviewEl" class="preview-img" alt="Selected input preview" />
+                  <p id="imageMetaText" style="font-size:0.8rem; color:var(--blue);"></p>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-top:12px;">
+                <button id="btnPickGallery" type="button" class="btn btn-secondary" style="flex:1;">🖼️ Gallery</button>
+                <button id="btnPickCamera" type="button" class="btn btn-secondary" style="flex:1;">📸 Camera</button>
+              </div>
+
+              <button id="btnGenerateImage3d" type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">
+                🧊 Generate 3D from Image
+              </button>
+              <div id="imageTo3dFeedback" class="alert hidden"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. AI TEXTURE WORKSPACE -->
+        <section id="view-ai-texture" class="view">
+          <div class="section-header">
+            <h2>🎨 AI Texture Generator</h2>
+            <p>Upload a 3D model and describe the PBR material/texture to generate via your AI backend.</p>
+          </div>
+          <div class="card">
+            <form id="textureForm">
+              <label class="label" for="textureModelInput">1. Select 3D Model (.GLB, .GLTF, .OBJ, .STL)</label>
+              <input id="textureModelInput" type="file" accept=".glb,.gltf,.obj,.stl" class="input" />
+              <p id="textureModelInfo" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0 14px;"></p>
+
+              <label class="label" for="texturePromptInput">2. Texture Prompt</label>
+              <textarea
+                id="texturePromptInput"
+                class="textarea"
+                placeholder="Weathered brushed steel armor with battle scratches and glowing cyan energy seams..."
+              ></textarea>
+
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">
+                🎨 Generate AI Texture
+              </button>
+              <div id="textureFeedback" class="alert hidden"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 5. ADVANCED THREE.JS 3D MODEL VIEWER (PHASE 2) -->
+        <section id="view-viewer" class="view">
+          <div class="section-header">
+            <h2>🧊 Advanced Three.js 3D Model Viewer</h2>
+            <p>Drag &amp; drop or import GLB, GLTF, OBJ, and STL files. Touch: 1-finger rotate, 2-finger pinch zoom &amp; pan.</p>
+          </div>
+
+          <div class="editor-shell">
+            <!-- Left: Main 3D Viewport -->
+            <div class="editor-viewport-card" id="editorViewportCard">
+              <!-- Top Toolbar -->
+              <div class="editor-topbar">
+                <div class="editor-tool-group">
+                  <button id="btnViewerRotateStep" type="button" class="tool-btn" title="Rotate 45°">↻ Rotate</button>
+                  <button id="btnViewerZoomIn" type="button" class="tool-btn" title="Zoom In">＋ Zoom</button>
+                  <button id="btnViewerZoomOut" type="button" class="tool-btn" title="Zoom Out">－ Zoom</button>
+                  <button id="btnViewerFit" type="button" class="tool-btn" title="Fit Model">⊡ Fit</button>
+                  <button id="btnViewerResetCam" type="button" class="tool-btn" title="Reset Camera">⟲ Reset</button>
+                </div>
+                <div class="editor-tool-group">
+                  <button id="btnViewerGrid" type="button" class="tool-btn active">Grid</button>
+                  <button id="btnViewerWireframe" type="button" class="tool-btn">Wireframe</button>
+                  <button id="btnViewerAutoRotate" type="button" class="tool-btn">Auto Spin</button>
+                  <button id="btnViewerBg" type="button" class="tool-btn">BG</button>
+                  <button id="btnViewerFullscreen" type="button" class="tool-btn">⛶</button>
+                </div>
+              </div>
+
+              <!-- WebGL Canvas Stage -->
+              <div id="viewerStage" class="editor-canvas-wrap">
+                <div id="viewerCanvasHost" class="editor-canvas-host"></div>
+
+                <div id="viewerEmptyOverlay" class="editor-overlay-empty">
+                  <div style="font-size:2.4rem; margin-bottom:8px;">🧊</div>
+                  <h3 style="font-size:1rem;">Drop a 3D Model Here or Tap Import</h3>
+                  <p style="font-size:0.8rem; color:#94a3b8; max-width:320px; margin-top:6px;">
+                    Supports real GLB, GLTF, OBJ, and STL files. Zero fake models.
+                  </p>
+                </div>
+
+                <div id="viewerLoadingOverlay" class="editor-overlay-loading hidden">
+                  <div class="editor-spinner"></div>
+                  <p id="viewerLoadingText" style="font-size:0.85rem; color:#c7d2fe;">Loading 3D model...</p>
+                </div>
+              </div>
+
+              <!-- Bottom Action Bar -->
+              <div class="editor-bottombar">
+                <input id="viewerFileInput" type="file" accept=".glb,.gltf,.obj,.stl" class="hidden" />
+                <button id="btnViewerImport" type="button" class="btn btn-primary" style="padding:9px 14px; font-size:0.82rem;">
+                  📂 Import 3D Model
+                </button>
+                <button id="btnViewerExportGlb" type="button" class="btn btn-secondary" style="padding:9px 14px; font-size:0.82rem;" disabled>
+                  ⬇️ Export GLB
+                </button>
+              </div>
+              <div id="viewerFeedback" class="alert hidden" style="margin:10px 12px;"></div>
+            </div>
+
+            <!-- Right: Inspector Panels -->
+            <div class="editor-side-panels">
+              <!-- Model Info Panel -->
+              <div class="editor-panel">
+                <h3>📊 Model Information</h3>
+                <div class="info-grid">
+                  <div class="info-item"><span>Name</span><strong id="infoName">—</strong></div>
+                  <div class="info-item"><span>Format</span><strong id="infoFormat">—</strong></div>
+                  <div class="info-item"><span>File Size</span><strong id="infoSize">—</strong></div>
+                  <div class="info-item"><span>Meshes</span><strong id="infoMeshes">0</strong></div>
+                  <div class="info-item"><span>Vertices</span><strong id="infoVertices">0</strong></div>
+                  <div class="info-item"><span>Triangles</span><strong id="infoTriangles">0</strong></div>
+                  <div class="info-item"><span>Materials</span><strong id="infoMaterials">0</strong></div>
+                  <div class="info-item"><span>Bounds (W×H×D)</span><strong id="infoBounds">—</strong></div>
+                </div>
+              </div>
+
+              <!-- Material & Lighting Panel -->
+              <div class="editor-panel">
+                <h3>💡 Material &amp; Lighting</h3>
+                <div class="control-row">
+                  <label for="matColorPicker">Material Tint</label>
+                  <input id="matColorPicker" type="color" value="#ffffff" />
+                </div>
+                <div class="control-row">
+                  <label for="bgColorPicker">Viewport Background</label>
+                  <input id="bgColorPicker" type="color" value="#10121c" />
+                </div>
+                <div class="control-row">
+                  <label for="chkMeshVisible">Mesh Visibility</label>
+                  <input id="chkMeshVisible" type="checkbox" checked />
+                </div>
+                <div class="control-row">
+                  <label for="ambientSlider">Ambient Light</label>
+                  <input id="ambientSlider" type="range" min="0" max="3" step="0.1" value="1.1" />
+                </div>
+                <div class="control-row">
+                  <label for="dirSlider">Directional Light</label>
+                  <input id="dirSlider" type="range" min="0" max="4" step="0.1" value="2.0" />
+                </div>
+              </div>
+
+              <!-- Transform Controls Panel -->
+              <div class="editor-panel">
+                <h3>
+                  <span>📐 Transform Controls</span>
+                  <span style="display:flex; gap:6px;">
+                    <button id="btnCenterModel" type="button" class="tool-btn">Center</button>
+                    <button id="btnResetTransforms" type="button" class="tool-btn">Reset</button>
+                  </span>
+                </h3>
+
+                <p class="label" style="margin-top:6px;">Position</p>
+                <div class="axis-row"><label>X</label><input id="posXRange" type="range" min="-5" max="5" step="0.1" value="0" /><input id="posXNum" type="number" step="0.1" value="0" /></div>
+                <div class="axis-row"><label>Y</label><input id="posYRange" type="range" min="-5" max="5" step="0.1" value="0" /><input id="posYNum" type="number" step="0.1" value="0" /></div>
+                <div class="axis-row"><label>Z</label><input id="posZRange" type="range" min="-5" max="5" step="0.1" value="0" /><input id="posZNum" type="number" step="0.1" value="0" /></div>
+
+                <p class="label" style="margin-top:10px;">Rotation (deg)</p>
+                <div class="axis-row"><label>X</label><input id="rotXRange" type="range" min="-180" max="180" step="1" value="0" /><input id="rotXNum" type="number" step="1" value="0" /></div>
+                <div class="axis-row"><label>Y</label><input id="rotYRange" type="range" min="-180" max="180" step="1" value="0" /><input id="rotYNum" type="number" step="1" value="0" /></div>
+                <div class="axis-row"><label>Z</label><input id="rotZRange" type="range" min="-180" max="180" step="1" value="0" /><input id="rotZNum" type="number" step="1" value="0" /></div>
+
+                <p class="label" style="margin-top:10px;">Scale</p>
+                <div class="axis-row"><label>X</label><input id="sclXRange" type="range" min="0.1" max="3" step="0.05" value="1" /><input id="sclXNum" type="number" step="0.05" value="1" /></div>
+                <div class="axis-row"><label>Y</label><input id="sclYRange" type="range" min="0.1" max="3" step="0.05" value="1" /><input id="sclYNum" type="number" step="0.05" value="1" /></div>
+                <div class="axis-row"><label>Z</label><input id="sclZRange" type="range" min="0.1" max="3" step="0.05" value="1" /><input id="sclZNum" type="number" step="0.05" value="1" /></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. MY LIBRARY -->
+        <section id="view-library" class="view">
+          <div class="section-header">
+            <h2>📚 My 3D Library (IndexedDB)</h2>
+            <p>Store, search, sort, rename, open in Three.js Viewer, download, and delete 3D models locally.</p>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <input id="librarySearch" type="search" class="input" placeholder="Search saved 3D models..." style="flex:1; min-width:180px;" />
+              <select id="librarySort" class="select" style="width:auto; min-width:150px;">
+                <option value="newest">Sort: Newest</option>
+                <option value="oldest">Sort: Oldest</option>
+              </select>
+              <input id="libraryImportInput" type="file" accept=".glb,.gltf,.obj,.stl" class="hidden" />
+              <button id="btnLibraryImport" type="button" class="btn btn-primary">➕ Import Model</button>
+            </div>
+
+            <div id="libraryGrid" class="library-grid"></div>
+            <div id="libraryEmpty" class="alert alert-info" style="text-align:center;">
+              No 3D projects saved yet. Click <strong>Import Model</strong> to save a local GLB, GLTF, OBJ, or STL file into IndexedDB.
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SETTINGS / PROFILE -->
+        <section id="view-settings" class="view">
+          <div class="section-header">
+            <h2>⚙️ Settings &amp; Backend Configuration</h2>
+            <p>Configure your FastAPI AI backend URL. Private API keys stay only on the backend server.</p>
+          </div>
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <label class="label" for="backendUrlInput">FastAPI Backend Base URL</label>
+              <input id="backendUrlInput" type="url" class="input" placeholder="https://your-fastapi-backend.example.com" />
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button id="btnSaveSettings" type="button" class="btn btn-primary">💾 Save Backend URL</button>
+              <button id="btnTestHealth" type="button" class="btn btn-secondary">🩺 Test /api/health</button>
+            </div>
+            <div id="settingsFeedback" class="alert hidden"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-btn active" data-view="home"><span>🏠</span><span>Home</span></button>
+      <button class="bottom-nav-btn" data-view="viewer"><span>🧊</span><span>Viewer</span></button>
+      <button class="bottom-nav-btn" data-view="library"><span>📚</span><span>Library</span></button>
+      <button class="bottom-nav-btn" data-view="settings"><span>👤</span><span>Profile</span></button>
+    </nav>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
