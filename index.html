@@ -2310,10 +2310,142 @@ html, body {
     document.getElementById('btnCenterModel').addEventListener('click', () => { if (modelPivot) modelPivot.position.set(0, 0, 0); ['X','Y','Z'].forEach((a) => { document.getElementById('pos'+a+'Range').value = 0; document.getElementById('pos'+a+'Num').value = 0; }); fitCamera(); });
     document.getElementById('btnResetTransforms').addEventListener('click', resetTransforms);
 
-    // Phase 1 forms preserved
+    // Live FastAPI Backend Integration (Settings, Health, Text-to-3D, Image-to-3D, AI Texture)
+    function getCleanBackend() {
+      let u = (document.getElementById('backendUrlInput').value || '').trim().replace(/\/+$/, '');
+      if (!u) { try { u = (localStorage.getItem('my3d_ai_backend_url') || '').trim().replace(/\/+$/, ''); } catch {} }
+      return u;
+    }
+
+    function isValidPublicBackend(u) {
+      return /^https:\/\//i.test(u) && !/localhost|127\.0\.0\.1/i.test(u);
+    }
+
+    async function runHealthCheck(showInSettings) {
+      const pill = document.getElementById('backendStatusPill');
+      const pillTxt = document.getElementById('backendStatusText');
+      const setFb = document.getElementById('settingsFeedback');
+      const base = getCleanBackend();
+
+      if (!base) {
+        pill.classList.remove('online');
+        pillTxt.textContent = 'AI Backend: Not Configured';
+        if (showInSettings) setFeedback(setFb, 'Please enter your Hugging Face Space HTTPS URL (e.g., https://username-my3d-backend.hf.space).', 'warn');
+        return false;
+      }
+      if (!isValidPublicBackend(base)) {
+        pill.classList.remove('online');
+        pillTxt.textContent = 'AI Backend: HTTPS Required';
+        if (showInSettings) setFeedback(setFb, 'Please use a public HTTPS backend URL (https://...).', 'error');
+        return false;
+      }
+
+      if (showInSettings) setFeedback(setFb, 'Testing ' + base + '/api/health ...', 'info');
+      try {
+        const res = await fetch(base + '/api/health', { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        pill.classList.add('online');
+        pillTxt.textContent = 'AI Backend: Online (' + (data.ai_provider || 'Connected') + ')';
+        if (showInSettings) {
+          setFeedback(setFb, 'Connected! Service: ' + (data.service || 'My3D AI') + ' • AI Provider: ' + (data.ai_provider || 'Ready') + ' • Saved models: ' + (data.saved_models_count || 0), 'info');
+        }
+        return true;
+      } catch (err) {
+        pill.classList.remove('online');
+        pillTxt.textContent = 'AI Backend: Offline';
+        if (showInSettings) {
+          setFeedback(setFb, 'Could not reach ' + base + '/api/health (' + (err.message || 'Network/CORS error') + '). Make sure your Hugging Face Space status is "Running".', 'error');
+        }
+        return false;
+      }
+    }
+
+    async function pollBackendJob(base, jobId, feedbackEl, titleHint) {
+      return new Promise((resolve, reject) => {
+        const iv = setInterval(async () => {
+          try {
+            const res = await fetch(base + '/api/jobs/' + jobId);
+            if (!res.ok) { clearInterval(iv); reject(new Error('Job polling failed (HTTP ' + res.status + ')')); return; }
+            const job = await res.json();
+            setFeedback(feedbackEl, (job.stage || 'Processing...') + ' (' + (job.progress || 0) + '%)', 'info');
+            if (job.status === 'completed' && job.result) {
+              clearInterval(iv);
+              setFeedback(feedbackEl, 'Downloading generated 3D GLB model...', 'info');
+              const dlUrl = base + job.result.download_url;
+              const fileRes = await fetch(dlUrl);
+              if (!fileRes.ok) { reject(new Error('Failed to download generated GLB file.')); return; }
+              const blob = await fileRes.blob();
+              const fname = sanitizeName(job.result.name || titleHint || 'ai_generated') + '.glb';
+              const fileObj = new File([blob], fname, { type: 'model/gltf-binary' });
+              const now = Date.now();
+              const rec = {
+                id: genId(),
+                name: sanitizeName(job.result.name || titleHint || 'AI Generated 3D'),
+                originalFileName: fname,
+                format: 'glb',
+                fileBlob: fileObj,
+                thumbnail: '',
+                fileSize: fileObj.size,
+                dateCreated: now,
+                dateModified: now,
+                lastViewed: now,
+                isFavorite: false,
+                category: 'AI Generated',
+                tags: ['AI', 'GLB'],
+                source: 'generated',
+              };
+              await putRec(rec);
+              setFeedback(feedbackEl, '3D model generated & saved to My Library! Opening 3D Viewer...', 'info');
+              switchView('viewer');
+              loadFileIntoViewer(fileObj, rec.name, async (thumb) => {
+                if (thumb) { rec.thumbnail = thumb; await putRec(rec); renderLibrary(); }
+              });
+              renderLibrary();
+              resolve(rec);
+            } else if (job.status === 'failed') {
+              clearInterval(iv);
+              reject(new Error(job.error || 'AI generation failed on backend.'));
+            }
+          } catch (err) {
+            clearInterval(iv);
+            reject(err);
+          }
+        }, 2000);
+      });
+    }
+
+    const setFb = document.getElementById('settingsFeedback');
+    document.getElementById('btnSaveSettings').addEventListener('click', async () => {
+      const val = (document.getElementById('backendUrlInput').value || '').trim().replace(/\/+$/, '');
+      try { localStorage.setItem('my3d_ai_backend_url', val); } catch {}
+      await runHealthCheck(true);
+    });
+    document.getElementById('btnTestHealth').addEventListener('click', () => runHealthCheck(true));
+
+    // Text to 3D Form
     const textInput = document.getElementById('textPromptInput'), textFb = document.getElementById('textTo3dFeedback');
     document.querySelectorAll('#examplePromptChips .chip').forEach((c) => c.addEventListener('click', () => { textInput.value = c.dataset.prompt; }));
-    document.getElementById('textTo3dForm').addEventListener('submit', (e) => { e.preventDefault(); if (textInput.value.trim().length < 5) setFeedback(textFb, 'Please enter at least 5 characters.', 'error'); else setFeedback(textFb, 'Connect your FastAPI backend in Phase 4 & 5 to run real Text-to-3D generation.', 'warn'); });
+    document.getElementById('textTo3dForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const prompt = textInput.value.trim();
+      if (prompt.length < 5) { setFeedback(textFb, 'Please enter a descriptive prompt (at least 5 characters).', 'error'); return; }
+      const base = getCleanBackend();
+      if (!isValidPublicBackend(base)) { setFeedback(textFb, 'Configure your HTTPS FastAPI Backend URL in Settings first.', 'warn'); return; }
+      try {
+        setFeedback(textFb, 'Submitting Text-to-3D job to backend...', 'info');
+        const res = await fetch(base + '/api/text-to-3d', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Text-to-3D request failed (HTTP ' + res.status + ')');
+        await pollBackendJob(base, data.job_id, textFb, prompt.slice(0, 40));
+      } catch (err) { setFeedback(textFb, err.message, 'error'); }
+    });
+
+    // Image to 3D Form
     const imgGallery = document.getElementById('imageGalleryInput'), imgCamera = document.getElementById('imageCameraInput'), imgFb = document.getElementById('imageTo3dFeedback');
     function handleImg(f) {
       if (!f) return;
@@ -2327,13 +2459,46 @@ html, body {
     dz.addEventListener('click', () => imgGallery.click()); dz.addEventListener('dragover', (e) => e.preventDefault()); dz.addEventListener('drop', (e) => { e.preventDefault(); handleImg(e.dataTransfer.files && e.dataTransfer.files[0]); });
     document.getElementById('btnPickGallery').addEventListener('click', () => imgGallery.click()); document.getElementById('btnPickCamera').addEventListener('click', () => imgCamera.click());
     imgGallery.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0])); imgCamera.addEventListener('change', (e) => handleImg(e.target.files && e.target.files[0]));
-    document.getElementById('imageTo3dForm').addEventListener('submit', (e) => { e.preventDefault(); if (!selectedImageFile) setFeedback(imgFb, 'Select an image first.', 'error'); else setFeedback(imgFb, 'Connect your FastAPI backend in Phase 4 & 5 to run real Image-to-3D generation.', 'warn'); });
+    document.getElementById('imageTo3dForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedImageFile) { setFeedback(imgFb, 'Select a JPG, PNG, or WEBP image first.', 'error'); return; }
+      const base = getCleanBackend();
+      if (!isValidPublicBackend(base)) { setFeedback(imgFb, 'Configure your HTTPS FastAPI Backend URL in Settings first.', 'warn'); return; }
+      try {
+        setFeedback(imgFb, 'Uploading image to backend...', 'info');
+        const fd = new FormData();
+        fd.append('file', selectedImageFile);
+        fd.append('title', selectedImageFile.name.replace(/\.[^.]+$/, ''));
+        const res = await fetch(base + '/api/image-to-3d', { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Image-to-3D failed (HTTP ' + res.status + ')');
+        await pollBackendJob(base, data.job_id, imgFb, selectedImageFile.name.replace(/\.[^.]+$/, ''));
+      } catch (err) { setFeedback(imgFb, err.message, 'error'); }
+    });
+
+    // AI Texture Form
     const texIn = document.getElementById('textureModelInput'), texFb = document.getElementById('textureFeedback');
     texIn.addEventListener('change', () => { const f = texIn.files && texIn.files[0]; document.getElementById('textureModelInfo').textContent = f ? 'Selected: ' + f.name + ' (' + formatBytes(f.size) + ')' : ''; });
-    document.getElementById('textureForm').addEventListener('submit', (e) => { e.preventDefault(); if (!texIn.files || !texIn.files[0]) setFeedback(texFb, 'Upload a 3D model first.', 'error'); else setFeedback(texFb, 'Connect your FastAPI backend in Phase 4 & 6 for real AI texture generation.', 'warn'); });
-    const setFb = document.getElementById('settingsFeedback');
-    document.getElementById('btnSaveSettings').addEventListener('click', () => setFeedback(setFb, 'Backend URL saved for Phase 4 FastAPI integration.', 'info'));
-    document.getElementById('btnTestHealth').addEventListener('click', () => setFeedback(setFb, 'FastAPI backend will be built in Phase 4.', 'warn'));
+    document.getElementById('textureForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = texIn.files && texIn.files[0];
+      const prompt = document.getElementById('texturePromptInput').value.trim();
+      if (!f) { setFeedback(texFb, 'Upload a 3D model first.', 'error'); return; }
+      if (prompt.length < 4) { setFeedback(texFb, 'Enter a texture prompt (at least 4 characters).', 'error'); return; }
+      const base = getCleanBackend();
+      if (!isValidPublicBackend(base)) { setFeedback(texFb, 'Configure your HTTPS FastAPI Backend URL in Settings first.', 'warn'); return; }
+      try {
+        setFeedback(texFb, 'Sending model & texture prompt to backend...', 'info');
+        const fd = new FormData(); fd.append('file', f); fd.append('prompt', prompt);
+        const res = await fetch(base + '/api/texture-generation', { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Texture generation failed (HTTP ' + res.status + ')');
+        await pollBackendJob(base, data.job_id, texFb, f.name.replace(/\.[^.]+$/, '') + '_textured');
+      } catch (err) { setFeedback(texFb, err.message, 'warn'); }
+    });
+
+    // Auto-check saved backend health on page load
+    setTimeout(() => { if (isValidPublicBackend(getCleanBackend())) runHealthCheck(false); }, 300);
 
     // Phase 8: Scene Hierarchy + PBR Roughness/Metallic + Local Texture Apply
     let selectedMesh = null;
